@@ -3,6 +3,8 @@
  * Centralizes all extension state variables
  */
 
+import { createDefaultProfilesConfig } from '../systems/npcProfiles/model/index.js';
+
 // Type imports
 /** @typedef {import('../types/inventory.js').InventoryV2} InventoryV2 */
 
@@ -230,7 +232,9 @@ export let extensionSettings = {
                     { id: 'health', name: 'Health', enabled: true },
                     { id: 'arousal', name: 'Arousal', enabled: true }
                 ]
-            }
+            },
+            // NPC Profiles (persistent per-chat profiles, memories, location register); disabled by default
+            profiles: createDefaultProfilesConfig()
         }
     },
     quests: {

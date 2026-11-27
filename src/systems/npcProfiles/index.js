@@ -1,0 +1,5 @@
+/**
+ * NPC Profiles — persistent per-chat NPC profiles, memories and location register (NPC-Profiles-Spec).
+ * Layers (imports only downwards): model.
+ */
+export * from './model/index.js';
