@@ -11,5 +11,5 @@ export { applyUserAction } from './apply-action.js';
 export { applyPayload } from './apply-payload.js';
 export { deriveNpcState, resolveNpcStateAt, getCurrentNpcState, clearNpcStateCache } from './derive-state.js';
 export { saveNpcTurn } from './save-turn.js';
-export { appendNpcMemory } from './append-memory.js';
+export { appendNpcMemory, swipeSendDate } from './append-memory.js';
 export { findActionTarget, saveNpcUserAction } from './user-actions.js';

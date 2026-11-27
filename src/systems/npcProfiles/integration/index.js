@@ -6,3 +6,4 @@ export { getNpcCharactersInstruction, getNpcProfileRules, getNpcPreviousCharacte
 export { processNpcTrackerResponse } from './tracker-update.js';
 export { getNpcContextBlock } from './context.js';
 export { generationBaseIndex } from './generation-base.js';
+export { collectNpcMemoryJobs, runNpcMemoryJobs, createNpcMemoryNow } from './memory.js';

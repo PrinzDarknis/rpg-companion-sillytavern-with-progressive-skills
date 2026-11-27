@@ -41,7 +41,8 @@ export function applyStoredUpdate(profile, update) {
 
 /**
  * Sets the scene: `present` minus `left`. NPCs (re)appearing get a new appearance segment; present NPCs are marked as
- * seen at `turn`. Unknown ids are ignored.
+ * seen at `turn`. An NPC disappearing whose segment holds nothing after its last memory (intermediate memory on its
+ * last present turn) gets its segment closed — there is nothing left to remember. Unknown ids are ignored.
  */
 export function applyPresence(state, present, left, turn) {
     const known = new Set(state.profiles.map(p => p.id));
@@ -50,7 +51,11 @@ export function applyPresence(state, present, left, turn) {
     const before = new Set(state.presentIds ?? []);
     const seen = new Set([...presentIds, ...left.filter(id => known.has(id))]);
     const profiles = state.profiles.map(profile => {
-        if (!seen.has(profile.id)) return profile;
+        if (!seen.has(profile.id)) {
+            const covered = profile.segmentStartTurn !== null && before.has(profile.id)
+                && (profile.memories.at(-1)?.toTurn ?? -1) >= profile.lastSeenTurn;
+            return covered ? { ...profile, segmentStartTurn: null } : profile;
+        }
         const reappears = !before.has(profile.id) && profile.segmentStartTurn === null;
         return {
             ...profile,
