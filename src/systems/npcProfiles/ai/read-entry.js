@@ -1,7 +1,8 @@
 /**
  * NPC Profiles — reading one entry of the model's `characters` array. Tolerant of the shapes the existing parser and
  * edits produce: `details` keys as display names or snake_case, values as text or `{ value }`, stats as an array
- * `[{name, value}]` or an object `{Name: value}`, relationship as `{status}` or text, thoughts as `{content}` or text.
+ * `[{name, value}]` or an object `{Name: value}`, relationship as `{status}` or text, thoughts as `{content}` or text
+ * (also misplaced inside `details`, as a real model did).
  */
 import { fieldKey, sanitizeStatValue, sanitizeText } from '../model/index.js';
 import { findStatDef } from './schema.js';
@@ -27,6 +28,7 @@ export function entryFields(entry, schema) {
     for (const [key, raw] of Object.entries(isObject(entry?.details) ? entry.details : {})) {
         const id = fieldKey(key);
         const value = sanitizeText(unwrap(raw));
+        if (id === 'thoughts' && !allowed.has(id)) continue; // misplaced thoughts, read by entryThoughts
         if (!allowed.has(id)) rejected.push(`fields.${key}`);
         else if (value !== null) fields[id] = value;
     }
@@ -55,7 +57,7 @@ export function entryRelationship(entry) {
 }
 
 export function entryThoughts(entry) {
-    const raw = entry?.thoughts;
+    const raw = entry?.thoughts ?? (isObject(entry?.details) ? entry.details.thoughts ?? entry.details.Thoughts : undefined);
     return sanitizeText(isObject(raw) ? unwrap(raw.content) : unwrap(raw));
 }
 

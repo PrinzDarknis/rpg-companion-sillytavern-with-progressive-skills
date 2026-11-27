@@ -1,9 +1,11 @@
 /**
  * NPC Profiles — mapping the model's `characters` array onto profiles (spec §8) → an `analysis` delta for the store.
  *
- * 1. Identity: a known, not yet used id → that profile (a different name is a rename); otherwise name match (current
- *    or former names, also absent NPCs — a match by a former name does not rename back); otherwise a new profile with
- *    a new id. Hallucinated ids fall back to the name.
+ * 1. Identity: the id of an NPC that was present before this turn (i.e. listed in <previous>), not yet used in this
+ *    response → that profile (a different name is a rename); otherwise name match (current or former names, also
+ *    absent NPCs — a match by a former name does not rename back); otherwise a new profile with a new id.
+ *    Hallucinated ids and ids of absent NPCs fall back to the name (measured: a model gave a returning NPC the id of
+ *    another absent NPC, which renamed the wrong profile).
  * 2. Only values that differ from the profile are recorded (fields, stats, relationship, emoji).
  * 3. Present = matched entries without `left`; `left: true` closes the NPC's scene presence.
  * Thoughts are not part of the profile; they are returned per id for the rebuilt display array.
@@ -26,12 +28,13 @@ export function mapCharactersToAnalysis(characters, state, schema) {
     const used = new Set();
     let ids = state;
     const profiles = [...state.profiles];
+    const presentBefore = new Set(state.presentIds ?? []);
 
     for (const [index, entry] of (Array.isArray(characters) ? characters : []).entries()) {
         const name = entryName(entry);
         let profile = null;
         let byId = false;
-        if (isNpcId(entry?.id) && !used.has(entry.id)) {
+        if (isNpcId(entry?.id) && presentBefore.has(entry.id) && !used.has(entry.id)) {
             profile = findProfileById({ profiles }, entry.id);
             byId = profile !== null;
         }

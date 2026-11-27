@@ -2,5 +2,5 @@
  * NPC Profiles — host integration (thin adapters used by the generation code).
  */
 export { getProfilesConfig, isNpcProfilesActive, getNpcSchema } from './active.js';
-export { getNpcCharactersInstruction, getNpcProfileRules } from './prompt.js';
+export { getNpcCharactersInstruction, getNpcProfileRules, getNpcPreviousCharacters } from './prompt.js';
 export { processNpcTrackerResponse } from './tracker-update.js';
