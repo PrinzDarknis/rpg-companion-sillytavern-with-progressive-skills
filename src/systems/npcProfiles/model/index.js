@@ -8,7 +8,7 @@ export { createDefaultProfilesConfig, normalizeProfilesConfig } from './config.j
 export { resolveTrackedFields } from './fields.js';
 export { normalizeName, namesEqual, matchesName, findProfileByName, findLocationByName } from './names.js';
 export { isNpcId, sanitizeText, sanitizeStatValue } from './validation.js';
-export { createEmptyNpcState, formatNpcId, allocateNpcId, findProfileById } from './npc-state.js';
+export { createEmptyNpcState, formatNpcId, allocateNpcId, reserveNpcId, findProfileById } from './npc-state.js';
 export { createProfile, renameProfile, applyProfileUpdate, mergeProfiles } from './profile.js';
 export {
     createLocation, addNpcToLocation, removeNpcFromLocation, replaceNpcInLocation, renameLocation, mergeLocations,
