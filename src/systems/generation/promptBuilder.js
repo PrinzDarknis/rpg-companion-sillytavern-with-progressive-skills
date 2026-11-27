@@ -15,7 +15,7 @@ import {
 } from './jsonPromptHelpers.js';
 import { applyLocks } from './lockManager.js';
 import { isPresentCharactersEnabled } from '../../utils/presentCharacters.js';
-import { getNpcProfileRules, getNpcPreviousCharacters } from '../npcProfiles/integration/index.js';
+import { getNpcProfileRules, getNpcPreviousCharacters, getNpcContextBlock } from '../npcProfiles/integration/index.js';
 
 // Type imports
 /** @typedef {import('../../types/inventory.js').InventoryV2} InventoryV2 */
@@ -1067,8 +1067,12 @@ export function generateContextualSummary() {
         }
     }
 
-    // Add Present Characters tracker data if enabled
-    if (isPresentCharactersEnabled() && committedTrackerData.characterThoughts) {
+    // NPC Profiles (active only): present NPCs + mentioned absent NPCs from the profiles, incl. stats and memories
+    const npcContextBlock = getNpcContextBlock();
+    if (npcContextBlock !== null) {
+        if (npcContextBlock) summary += npcContextBlock + '\n';
+    } else if (isPresentCharactersEnabled() && committedTrackerData.characterThoughts) {
+        // Add Present Characters tracker data if enabled
         try {
             const formatted = formatTrackerDataForContext(committedTrackerData.characterThoughts, 'characters', userName);
             if (formatted) {

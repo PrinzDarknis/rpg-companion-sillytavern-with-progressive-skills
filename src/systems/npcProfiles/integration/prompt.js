@@ -4,8 +4,9 @@
  */
 import { chat } from '../../../../../../../../script.js';
 import { buildProfileCharactersInstruction, NPC_PROFILE_RULES, rebuildCharacters } from '../ai/index.js';
-import { deriveNpcState, isAssistantMessage } from '../store/index.js';
+import { deriveNpcState } from '../store/index.js';
 import { getNpcSchema, isNpcProfilesActive } from './active.js';
+import { generationBaseIndex } from './generation-base.js';
 
 /** @returns {string|null} The `characters` skeleton with ids and all tracked fields, or null (baseline skeleton). */
 export function getNpcCharactersInstruction() {
@@ -26,8 +27,7 @@ export function getNpcProfileRules() {
  */
 export function getNpcPreviousCharacters() {
     if (!isNpcProfilesActive() || !Array.isArray(chat)) return null;
-    const target = isAssistantMessage(chat[chat.length - 1]) ? chat.length - 1 : chat.length;
-    const state = deriveNpcState(chat, target);
+    const state = deriveNpcState(chat, generationBaseIndex(chat));
     if (state.presentIds.length === 0) return null;
     return rebuildCharacters(state, getNpcSchema());
 }

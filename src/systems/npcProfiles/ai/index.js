@@ -8,3 +8,5 @@ export { entryName, entryEmoji, entryLeft, entryFields, entryStats, entryRelatio
 export { mapCharactersToAnalysis } from './response-mapper.js';
 export { seedFromCharacters, combineWithSeed } from './bootstrap.js';
 export { rebuildCharacters } from './characters-rebuild.js';
+export { nameMentioned, findMentionedProfiles } from './mentions.js';
+export { buildNpcContextBlock } from './context-block.js';
