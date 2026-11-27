@@ -30,6 +30,7 @@ import { parseAndStoreSpotifyUrl } from '../features/musicPlayer.js';
 import { renderUserStats } from '../rendering/userStats.js';
 import { renderInfoBox } from '../rendering/infoBox.js';
 import { removeLocks } from './lockManager.js';
+import { processNpcTrackerResponse } from '../npcProfiles/integration/index.js';
 import { renderThoughts } from '../rendering/thoughts.js';
 import { renderInventory } from '../rendering/inventory.js';
 import { renderQuests } from '../rendering/quests.js';
@@ -289,6 +290,15 @@ export async function updateRPGData(renderUserStats, renderInfoBox, renderThough
             }
             if (parsedData.characterThoughts) {
                 parsedData.characterThoughts = removeLocks(parsedData.characterThoughts);
+            }
+
+            // NPC Profiles: map the characters onto the persistent profiles (stored on the message swipe) and use
+            // the rebuilt array (ids, all tracked fields) as characterThoughts; null while the feature is inactive
+            if (parsedData.characterThoughts) {
+                const npcCharacters = processNpcTrackerResponse(chat, chat.length - 1, parsedData.characterThoughts);
+                if (npcCharacters !== null) {
+                    parsedData.characterThoughts = npcCharacters;
+                }
             }
 
             // Parse and store Spotify URL if feature is enabled

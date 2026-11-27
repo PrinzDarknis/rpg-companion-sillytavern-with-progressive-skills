@@ -7,6 +7,7 @@ import { extensionSettings, committedTrackerData } from '../../core/state.js';
 import { getContext } from '../../../../../../extensions.js';
 import { getWeatherKeywordsAsPromptString } from '../ui/weatherEffects.js';
 import { i18n } from '../../core/i18n.js';
+import { getNpcCharactersInstruction } from '../npcProfiles/integration/index.js';
 
 /**
  * Converts a field name to snake_case for use as JSON key
@@ -184,6 +185,10 @@ export function buildInfoBoxJSONInstruction() {
  * @returns {string} JSON format instruction for present characters
  */
 export function buildCharactersJSONInstruction() {
+    // NPC Profiles (separate/external mode, enabled in the preset): skeleton with ids and all tracked fields
+    const npcInstruction = getNpcCharactersInstruction();
+    if (npcInstruction) return npcInstruction;
+
     const userName = getContext().name1;
     const presentCharsConfig = extensionSettings.trackerConfig?.presentCharacters;
     const enabledFields = presentCharsConfig?.customFields?.filter(f => f && f.enabled && f.name) || [];
