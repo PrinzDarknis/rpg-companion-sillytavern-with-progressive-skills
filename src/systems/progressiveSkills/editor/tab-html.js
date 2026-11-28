@@ -144,11 +144,14 @@ function skillsHtml(config, checks, errorsBySkill, invalid, addError, display, t
     }, text)).join('');
     const sectionHtml = section => (section.group === null
         ? cardsHtml(section.skillIds)
-        : groupSectionHtml(section, !display.closedGroups.has(section.group), cardsHtml(section.skillIds)));
+        : groupSectionHtml(section, !display.closedGroups.has(section.group), cardsHtml(section.skillIds), text));
     const content = config.skills.length === 0
         ? `<p class="rpg-pskills-ed-empty">${escapeHtml(text('noSkills'))}</p>`
         : display.layout.sections.map(sectionHtml).join('') + cardsHtml(display.layout.appended);
-    return `<h4><i class="fa-solid fa-graduation-cap"></i> ${escapeHtml(text('skillsTitle'))}</h4>`
+    return '<h4 class="rpg-pskills-ed-skills-title">'
+        + `<span><i class="fa-solid fa-graduation-cap"></i> ${escapeHtml(text('skillsTitle'))}</span>`
+        + iconButtonHtml('rpg-pskills-ed-import', 'fa-file-import', text('importSkills'))
+        + '</h4>'
         + `<p class="rpg-editor-hint">${escapeHtml(text('skillsHint'))}</p>`
         + `<datalist id="${GROUPS_LIST_ID}"></datalist>`
         + `<div class="rpg-pskills-ed-skills">${content}</div>`
@@ -161,12 +164,22 @@ function skillsHtml(config, checks, errorsBySkill, invalid, addError, display, t
 }
 
 /** A group section: collapsible, empty sections are never rendered (the layout keeps them until the next open). */
-function groupSectionHtml(section, open, cards) {
+function groupSectionHtml(section, open, cards, text) {
     if (cards === '') return '';
     return `<details class="rpg-pskills-ed-group" data-group="${escapeHtml(section.group)}"${open ? ' open' : ''}>`
-        + `<summary class="rpg-pskills-ed-group-summary">${escapeHtml(section.group)}</summary>`
+        + '<summary class="rpg-pskills-ed-group-summary">'
+        + `<span class="rpg-pskills-ed-group-name">${escapeHtml(section.group)}</span>`
+        + iconButtonHtml('rpg-pskills-ed-export-group', 'fa-file-export', text('exportGroup'), section.group)
+        + '</summary>'
         + `<div class="rpg-pskills-ed-group-skills">${cards}</div>`
         + '</details>';
+}
+
+/** Small, subtle icon button (import / group export); `group` is stored in `data-group`. */
+function iconButtonHtml(className, icon, label, group) {
+    const data = group === undefined ? '' : ` data-group="${escapeHtml(group)}"`;
+    return `<button type="button" class="rpg-pskills-ed-icon-btn ${className}"${data}`
+        + ` title="${escapeHtml(label)}" aria-label="${escapeHtml(label)}"><i class="fa-solid ${icon}"></i></button>`;
 }
 
 /** Summary line of a skill card: name (+ XP) and an error mark shown while the card has errors (CSS). */

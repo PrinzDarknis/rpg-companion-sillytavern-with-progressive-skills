@@ -12301,6 +12301,37 @@ body.documentstyle .rpg-inline-thoughts {
     border-radius: 0.375em;
 }
 
+/* Import (Skills heading) and group export (group summary): subtle icon buttons (step 15) */
+.rpg-pskills-ed-skills-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5em;
+}
+
+.rpg-pskills-ed-icon-btn {
+    padding: 0.15em 0.4em;
+    border: none;
+    border-radius: 0.25em;
+    background: transparent;
+    color: var(--rpg-text);
+    font-size: 0.9rem;
+    line-height: 1;
+    opacity: 0.55;
+    cursor: pointer;
+}
+
+.rpg-pskills-ed-icon-btn:hover,
+.rpg-pskills-ed-icon-btn:focus-visible {
+    opacity: 1;
+    background: var(--rpg-accent);
+}
+
+/* float keeps the summary a list item, so its disclosure marker stays */
+.rpg-pskills-ed-export-group {
+    float: right;
+}
+
 .rpg-pskills-ed-group-skills {
     display: flex;
     flex-direction: column;

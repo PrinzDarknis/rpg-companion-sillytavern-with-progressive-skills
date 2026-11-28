@@ -11,6 +11,9 @@
  * Skill cards are collapsible and arranged by group. The arrangement (layout) is built only when the tab is rendered
  * on editor open; while editing it stays frozen (no card moves), new skills are appended expanded at the bottom.
  * The open/closed state of cards and group sections is read from the DOM before every redraw, so redraws keep it.
+ *
+ * Import/export (step 15): every group summary exports the group's skills as a JSON array; the import button in the
+ * "Skills" heading adds skills from such a file to the draft and re-sorts the layout once (open state kept).
  */
 import { i18n } from '../../core/i18n.js';
 import { extensionSettings } from '../../core/state.js';
@@ -18,8 +21,10 @@ import { normalizeConfig } from '../progressiveSkills/model/index.js';
 import {
     GROUPS_LIST_ID, addSkill, buildEditorLayout, buildEditorTabHtml, checkAllThresholds, checkThreshold, createEditorTextLookup,
     diagnosticsHtml, errorListHtml, getEditorErrors, getSaveBlockers, groupErrors, groupOptionsHtml, invalidFields,
-    removeSkill, setConfigField, skillSummaryHtml, skillsWithErrors, syncEditorLayout,
+    IMPORT_CODES, exportFileName, exportGroupSkills, importSkills, removeSkill, setConfigField, skillSummaryHtml,
+    skillsWithErrors, syncEditorLayout,
 } from '../progressiveSkills/editor/index.js';
+import { downloadJsonFile, pickJsonFile } from './jsonFile.js';
 
 const TAB = '#rpg-editor-tab-progressiveSkills';
 const INVALID = 'rpg-pskills-ed-invalid';
@@ -74,6 +79,12 @@ export function initProgressiveSkillsTab() {
                 onAddSkill();
             }
         })
+        .on('click.pskillsEditor', `${TAB} .rpg-pskills-ed-export-group`, function (event) {
+            event.preventDefault(); // inside <summary>: must not toggle the group section
+            event.stopPropagation();
+            onExportGroup(this.dataset.group);
+        })
+        .on('click.pskillsEditor', `${TAB} .rpg-pskills-ed-import`, () => onImportSkills())
         .on('click.pskillsEditor', `${TAB} .rpg-pskills-ed-delete`, function () {
             const skillId = $(this).closest(CARD).attr('data-skill-id');
             if (removeSkill(currentDraft(), skillId)) {
@@ -149,6 +160,35 @@ function onAddSkill() {
     commit();
     redraw();
     findCard(result.skill.id).find('[data-pskills-field="name"]').trigger('focus');
+}
+
+function onExportGroup(group) {
+    const skills = exportGroupSkills(currentDraft().skills, group);
+    if (skills.length > 0) downloadJsonFile(exportFileName(group), skills);
+}
+
+async function onImportSkills() {
+    const t = text();
+    let data;
+    try {
+        data = await pickJsonFile();
+    } catch (error) {
+        console.warn('[RPG Companion] Progressive Skills: import file could not be read', error);
+        toastr.error(t('importInvalid'));
+        return;
+    }
+    const result = importSkills(currentDraft(), data);
+    if (!result.ok) {
+        toastr.error(t(result.code === IMPORT_CODES.NOT_ARRAY ? 'importInvalid' : 'importEmpty'));
+        return;
+    }
+    for (const skill of result.added) checks[skill.id] = checkThreshold(skill);
+    commit();
+    captureOpenState();
+    layout = buildEditorLayout(draft.skills); // re-sorted once: imported skills join their group sections (collapsed)
+    render();
+    const renamed = result.renamed > 0 ? ` ${t('importRenamed', { n: result.renamed })}` : '';
+    toastr.success(t('importDone', { n: result.added.length }) + renamed);
 }
 
 /** New editor session: layout sorted by group, all cards collapsed, all group sections expanded. */
