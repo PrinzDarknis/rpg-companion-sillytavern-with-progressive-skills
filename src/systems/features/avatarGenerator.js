@@ -11,6 +11,7 @@
 
 import { characters, this_chid } from '../../../../../../../script.js';
 import { safeGenerateRaw } from '../../utils/responseExtractor.js';
+import { escapeSlashCommandText } from '../../utils/slashCommandText.js';
 import { executeSlashCommandsOnChatInput } from '../../../../../../../scripts/slash-commands.js';
 import { selected_group, getGroupMembers } from '../../../../../../group-chats.js';
 import { extensionSettings, sessionAvatarPrompts, setSessionAvatarPrompt } from '../../core/state.js';
@@ -327,14 +328,7 @@ async function generateSingleAvatar(characterName, prompt = null) {
     // console.log(`[RPG Avatar] Starting image generation for: ${characterName}`);
 
     try {
-        // Execute /sd command with quiet=true to suppress chat output
-        const result = await executeSlashCommandsOnChatInput(
-            `/sd quiet=true ${prompt}`,
-            { clearChatInput: false }
-        );
-
-        // Extract image URL from result
-        const imageUrl = extractImageUrl(result);
+        const { imageUrl, result } = await runSdCommand(prompt);
 
         if (imageUrl) {
             // Store the avatar
@@ -356,6 +350,72 @@ async function generateSingleAvatar(characterName, prompt = null) {
         console.error(`[RPG Avatar] Generation failed for ${characterName}:`, error);
         return null;
     }
+}
+
+/**
+ * Runs the /sd command (quiet=true suppresses chat output) and extracts the image URL. Throws on command errors.
+ *
+ * @param {string} prompt - Image prompt
+ * @returns {Promise<{ imageUrl: string|null, result: any }>} Image URL (or null) and the raw command result
+ */
+async function runSdCommand(prompt) {
+    const result = await executeSlashCommandsOnChatInput(
+        `/sd quiet=true ${prompt}`,
+        { clearChatInput: false }
+    );
+    return { imageUrl: extractImageUrl(result), result };
+}
+
+/**
+ * Marks `characterName` as pending while `task` runs (only if it was not pending already).
+ * @template T
+ * @param {string} characterName
+ * @param {() => Promise<T>} task
+ * @returns {Promise<T>}
+ */
+async function whilePending(characterName, task) {
+    const added = !pendingGenerations.has(characterName);
+    if (added) pendingGenerations.add(characterName);
+    try {
+        return await task();
+    } finally {
+        if (added) pendingGenerations.delete(characterName);
+    }
+}
+
+/**
+ * NPC window compare dialog: a fresh image prompt for a character (LLM, fallback prompt on failure), like
+ * `regenerateAvatar` but without touching the stored avatar.
+ *
+ * @param {string} characterName - Name of character
+ * @returns {Promise<string>} Image prompt
+ */
+export async function createAvatarPrompt(characterName) {
+    return whilePending(characterName, async () => {
+        delete sessionAvatarPrompts[characterName];
+        return (await generateAvatarPrompt(characterName)) || buildFallbackPrompt(characterName);
+    });
+}
+
+/**
+ * NPC window compare dialog: generates one image from `prompt` via /sd without storing or binding it. The prompt is
+ * escaped, so a user-edited `|`, `{{…}}` or `{: … :}` reaches the image model as text instead of running as STscript.
+ *
+ * @param {string} prompt - Image prompt, sent as it is
+ * @param {string} characterName - Marked as pending while the image is generated
+ * @returns {Promise<string|null>} Image URL or null if failed
+ */
+export async function generateAvatarImage(prompt, characterName) {
+    return whilePending(characterName, async () => {
+        try {
+            const { imageUrl, result } = await runSdCommand(escapeSlashCommandText(prompt));
+            if (!imageUrl) console.warn(`[RPG Avatar] Failed to extract image URL for ${characterName}:`, result);
+            return imageUrl;
+        } catch (error) {
+            console.error(`[RPG Avatar] Generation failed for ${characterName}:`, error);
+            return null;
+        }
+    });
 }
 
 /**

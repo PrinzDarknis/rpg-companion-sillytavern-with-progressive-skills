@@ -12688,3 +12688,142 @@ body.documentstyle .rpg-inline-thoughts {
 .rpg-npc-window-danger {
     align-items: flex-end;
 }
+
+/* NPC window — avatar compare dialog ("Regenerate", plan-npcs N11) */
+.rpg-npc-avatar-compare {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 0.8rem;
+    overflow-y: auto;
+    background: rgba(0, 0, 0, 0.6);
+}
+
+.rpg-npc-avatar-compare-box {
+    width: 100%;
+    max-width: 40rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding: 0.8rem;
+    background: rgba(26, 26, 46, 0.97); /* opaque: the window content behind is translucent */
+    border: 1px solid var(--rpg-border);
+    border-radius: 0.5rem;
+    color: var(--rpg-text);
+    font-size: var(--modal-font-base);
+}
+
+.rpg-npc-avatar-compare-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4rem;
+}
+
+.rpg-npc-avatar-compare-header h4 {
+    margin: 0;
+    color: var(--rpg-highlight);
+    overflow-wrap: anywhere;
+}
+
+.rpg-npc-avatar-compare-columns {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto auto auto auto;
+    column-gap: 0.8rem;
+}
+
+/* label, tools, image, choice button: rows shared by both columns (subgrid), so the images stay aligned */
+.rpg-npc-avatar-compare-col {
+    display: grid;
+    grid-row: span 4;
+    grid-template-rows: subgrid;
+    justify-items: center;
+    align-items: end;
+    row-gap: 0.4rem;
+    min-width: 0;
+}
+
+.rpg-npc-avatar-compare-label {
+    font-weight: 600;
+}
+
+.rpg-npc-avatar-compare-tools {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.4rem;
+}
+
+.rpg-npc-avatar-compare-image {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border: 1px solid var(--rpg-border);
+    border-radius: 0.4rem;
+    overflow: hidden;
+}
+
+.rpg-npc-avatar-compare-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.rpg-npc-avatar-compare-busy {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    background: rgba(0, 0, 0, 0.5);
+}
+
+.rpg-npc-avatar-compare-error {
+    margin: 0;
+    color: var(--rpg-highlight);
+}
+
+.rpg-npc-avatar-compare-note {
+    margin: 0;
+    opacity: 0.8;
+    font-style: italic;
+}
+
+.rpg-npc-avatar-compare-prompt,
+.rpg-npc-avatar-compare-prompt label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.rpg-npc-avatar-compare-prompt textarea {
+    width: 100%;
+    resize: vertical;
+}
+
+.rpg-npc-avatar-compare-prompt-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.4rem;
+}
+
+@media (max-width: 480px) {
+    .rpg-npc-avatar-compare {
+        padding: 0.4rem;
+    }
+
+    .rpg-npc-avatar-compare-box {
+        padding: 0.5rem;
+    }
+
+    .rpg-npc-avatar-compare-columns {
+        column-gap: 0.4rem;
+    }
+}

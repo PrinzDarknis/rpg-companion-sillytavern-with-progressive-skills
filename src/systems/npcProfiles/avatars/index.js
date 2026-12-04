@@ -7,3 +7,4 @@ export { isDataUri, parseImageDataUri } from './data-uri.js';
 export { avatarFileName } from './file-name.js';
 export { findProfileForName, profileAvatarFor, lookupNpcAvatar, nameAvatar, isAvatarRef } from './lookup.js';
 export { findAvatarAdoptions } from './adopt.js';
+export { isServerImagePath } from './image-path.js';
