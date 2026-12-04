@@ -146,6 +146,24 @@ Locations can be renamed and merged in the NPC window.
 - In the NPC window an avatar can be uploaded, removed or regenerated (with the existing avatar generator).
 - Avatars are never sent to the model.
 
+### Regenerating an avatar
+
+**Regenerate** in the NPC window does not replace the avatar right away. The model writes an image prompt, the image
+generation of SillyTavern creates a new image, and then a comparison opens:
+
+- **Left:** the current avatar with **Keep current**.
+- **Right:** the new image with **Use new** below it and two buttons above it:
+  - **Retry** creates another image from the same image prompt (no new request to the model). The new image replaces
+    the previous one on the right.
+  - **Edit prompt** shows the image prompt exactly as it is sent to the image generation. Change it and click
+    **Send & retry**. The edited prompt is used for all further retries while the comparison is open.
+- The edited prompt is **temporary**: it is not saved in the settings, the prompt settings or the chat. The next
+  **Regenerate** (for this or another NPC) starts with the normal prompt settings again.
+- Until you choose, nothing changes. **×** and Escape keep the current avatar, like **Keep current**.
+- New images you do not use are deleted from the SillyTavern server. The current avatar is never deleted.
+- SillyTavern still adds the prefix and negative prompt of its image generation settings and replaces macros such as
+  `{{user}}` in the prompt. Characters like `|` are sent as text and do not start another slash command.
+
 ## NPCs tab and the "All NPCs" window
 
 With **Show NPCs in Own Tab** the Present Characters section moves into its own **NPCs** tab (desktop and mobile).
@@ -158,7 +176,8 @@ are active.
 - **List:** present NPCs first, then by last appearance, with avatar, name, last seen message and locations.
 - **Details of an NPC:**
   - edit name, emoji, all tracked fields (also the hidden ones), stats and relationship,
-  - avatar: upload, remove, regenerate,
+  - avatar: upload, remove, regenerate (with a comparison of the current and the new image, see
+    [Regenerating an avatar](#regenerating-an-avatar)),
   - memories: create now, edit, delete,
   - locations where the NPC was met,
   - **Merge:** merge another NPC into this one, e.g. when the model created a duplicate under another name. This NPC
@@ -210,3 +229,5 @@ relationship) are stored in the profile.
 | "has nothing new to remember" | The NPC has no open appearance since its last memory. |
 | No location hints | The Info Box Location widget is off, or the location is a placeholder such as `Unknown`. |
 | Changes in the window cannot be saved | The chat needs at least one AI message. |
+| **Regenerate** only shows a warning | No image could be created. Check that SillyTavern's image generation is set up and its backend is running. |
+| The new image ignores parts of the edited prompt | SillyTavern adds its own prefix and negative prompt; check its image generation settings. |
