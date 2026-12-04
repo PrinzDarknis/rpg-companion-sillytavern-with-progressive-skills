@@ -6,6 +6,7 @@
 import { i18n } from '../../core/i18n.js';
 import { extensionSettings, lastGeneratedData, committedTrackerData } from '../../core/state.js';
 import { hexToRgba } from './theme.js';
+import { placeNpcSection, npcsTabButtonHtml, createNpcsTabContent } from './npcsTab.js';
 
 /**
  * Helper to parse time string and calculate clock hand angles
@@ -312,6 +313,9 @@ export function setupDesktopTabs() {
         </button>
     `);
 
+    // NPCs tab (hidden; shown by placeNpcSection when the display setting showNpcsInOwnTab is on)
+    tabButtons.push(npcsTabButtonHtml('rpg-tab-btn'));
+
     // Inventory tab (only if enabled in settings)
     if (hasInventory) {
         tabButtons.push(`
@@ -336,6 +340,7 @@ export function setupDesktopTabs() {
 
     // Create tab content containers
     const $statusTab = $('<div class="rpg-tab-content active" data-tab-content="status"></div>');
+    const $npcsTab = createNpcsTabContent('rpg-tab-content');
     const $inventoryTab = $('<div class="rpg-tab-content" data-tab-content="inventory"></div>');
     const $questsTab = $('<div class="rpg-tab-content" data-tab-content="quests"></div>');
 
@@ -374,6 +379,7 @@ export function setupDesktopTabs() {
     const $tabsContainer = $('<div class="rpg-tabs-container"></div>');
     $tabsContainer.append($tabNav);
     $tabsContainer.append($statusTab);
+    $tabsContainer.append($npcsTab);
 
     // Always append inventory and quests tabs to preserve the elements
     // But they'll only show if enabled (via tab button visibility)
@@ -397,6 +403,7 @@ export function setupDesktopTabs() {
         $(`.rpg-tab-content[data-tab-content="${tabName}"]`).addClass('active');
     });
 
+    placeNpcSection();
 
 }
 

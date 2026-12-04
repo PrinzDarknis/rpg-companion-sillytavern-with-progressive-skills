@@ -36,6 +36,8 @@
     "template.settingsModal.display.showInfoBoxNote": "显示位置、时间、天气和最近事件。",
     "template.settingsModal.display.showPresentCharacters": "显示在场角色",
     "template.settingsModal.display.showPresentCharactersNote": "显示角色肖像及其当前想法和状态。",
+    "template.settingsModal.display.showNpcsInOwnTab": "在独立标签页中显示 NPC",
+    "template.settingsModal.display.showNpcsInOwnTabNote": "将在场角色部分移至独立的“NPC”标签页，并提供“所有 NPC”按钮。",
     "template.settingsModal.display.showBelowChatPresentCharacters": "显示聊天下方的在场角色",
     "template.settingsModal.display.showBelowChatPresentCharactersNote": "在聊天下方显示紧凑的在场角色面板。",
     "template.settingsModal.display.thoughtBasedExpressions": "基于想法的表情",
@@ -489,5 +491,9 @@
     "inventory.stored.removeLocationConfirm": "删除\"{location}\"？这将删除该位置存储的所有物品。",
     "userStats.clickToEdit": "点击编辑",
     "quests.main.addQuestTitle": "添加主线任务",
-    "quests.optional.addQuestTitle": "添加可选任务"
+    "quests.optional.addQuestTitle": "添加可选任务",
+    "npcProfiles.tabName": "NPC",
+    "npcProfiles.allNpcs": "所有 NPC",
+    "npcProfiles.allNpcsTitle": "显示此聊天的所有 NPC",
+    "npcProfiles.allNpcsInactive": "仅在 NPC 档案启用时可用（分离或外部模式）"
 }

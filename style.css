@@ -11928,3 +11928,46 @@ body.documentstyle .rpg-inline-thoughts {
 .rpg-item-qty-edit:focus {
     outline: 1px solid var(--SmartThemeQuoteColor, #e94560);
 }
+
+/* ============================================
+   NPC Profiles — own "NPCs" tab
+   ============================================ */
+.rpg-npcs-tab-header {
+    display: flex;
+    justify-content: flex-end;
+    flex: 0 0 auto;
+    padding-top: 0.25rem;
+}
+
+.rpg-npcs-all-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    margin: 0;
+    white-space: nowrap;
+}
+
+.rpg-npcs-all-btn:disabled,
+.rpg-npcs-all-btn.rpg-disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* The section uses the full height of its own tab */
+.rpg-npcs-tab-content.active > #rpg-thoughts {
+    flex: 1 1 auto;
+    min-height: 0;
+    max-height: none;
+}
+
+/* Own tab only: cards show their whole text instead of scrolling (the section itself scrolls) */
+.rpg-npcs-tab-content .rpg-character-card {
+    max-height: none;
+    overflow: visible;
+}
+
+.rpg-npcs-tab-content .rpg-character-info {
+    flex: 0 0 auto;
+    min-height: auto;
+    overflow: visible;
+}

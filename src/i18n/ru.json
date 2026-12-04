@@ -35,6 +35,8 @@
     "template.settingsModal.display.showInfoBoxNote": "Отображение локации, времени, погоды и недавних событий.",
     "template.settingsModal.display.showPresentCharacters": "Показывать персонажей",
     "template.settingsModal.display.showPresentCharactersNote": "Показывать портреты персонажей с их текущимы мыслями и статусом.",
+    "template.settingsModal.display.showNpcsInOwnTab": "Показывать NPC в отдельной вкладке",
+    "template.settingsModal.display.showNpcsInOwnTabNote": "Переносит раздел персонажей в отдельную вкладку «NPC» с кнопкой «Все NPC».",
     "template.settingsModal.display.showBelowChatPresentCharacters": "Показывать персонажей под чатом",
     "template.settingsModal.display.showBelowChatPresentCharactersNote": "Показывать компактную панель персонажей под чатом.",
     "template.settingsModal.display.thoughtBasedExpressions": "Выражения на основе мыслей",
@@ -241,5 +243,9 @@
     "musicPlayer.noMusic": "ИИ будет предлагать музыку, когда это уместно для сцены",
     "errors.parsingError": "Ошибка парсинга RPG Companion Trackers! Модель вернула неправильный формат. Если проблема сохраняется, рассмотрите возможность смены модели для генераций.",
     "settings.recommendedModels.title": "Рекомендуемые модели",
-    "settings.recommendedModels.description": "Для правильной работы расширения **не рекомендуется использовать модели с базой обчучения ниже 20B, особенно если они старые.** Оно лучше всего работает с современными моделями, такими как Deepseek, Claude, GPT или Gemini."
+    "settings.recommendedModels.description": "Для правильной работы расширения **не рекомендуется использовать модели с базой обчучения ниже 20B, особенно если они старые.** Оно лучше всего работает с современными моделями, такими как Deepseek, Claude, GPT или Gemini.",
+    "npcProfiles.tabName": "NPC",
+    "npcProfiles.allNpcs": "Все NPC",
+    "npcProfiles.allNpcsTitle": "Показать всех NPC этого чата",
+    "npcProfiles.allNpcsInactive": "Доступно, когда профили NPC активны (раздельный или внешний режим)"
 }

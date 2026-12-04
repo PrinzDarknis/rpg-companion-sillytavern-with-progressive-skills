@@ -36,6 +36,8 @@
     "template.settingsModal.display.showInfoBoxNote": "Display location, time, weather, and recent events.",
     "template.settingsModal.display.showPresentCharacters": "Show Present Characters",
     "template.settingsModal.display.showPresentCharactersNote": "Display character portraits with their current thoughts and status.",
+    "template.settingsModal.display.showNpcsInOwnTab": "Show NPCs in Own Tab",
+    "template.settingsModal.display.showNpcsInOwnTabNote": "Move the Present Characters section into an own \"NPCs\" tab with an \"All NPCs\" button.",
     "template.settingsModal.display.showBelowChatPresentCharacters": "Show Below-Chat Present Characters",
     "template.settingsModal.display.showBelowChatPresentCharactersNote": "Display a compact Present Characters panel below the chat.",
     "template.settingsModal.display.thoughtBasedExpressions": "Thought-Based Expressions",
@@ -463,5 +465,9 @@
     "inventory.stored.removeLocationConfirm": "Remove \"{location}\"? This will delete all items stored there.",
     "userStats.clickToEdit": "Click to edit",
     "quests.main.addQuestTitle": "Add main quests",
-    "quests.optional.addQuestTitle": "Add optional quest"
+    "quests.optional.addQuestTitle": "Add optional quest",
+    "npcProfiles.tabName": "NPCs",
+    "npcProfiles.allNpcs": "All NPCs",
+    "npcProfiles.allNpcsTitle": "Show all NPCs of this chat",
+    "npcProfiles.allNpcsInactive": "Available while NPC Profiles are active (separate or external mode)"
 }

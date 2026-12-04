@@ -23,6 +23,7 @@ import { isItemLocked, setItemLock } from '../generation/lockManager.js';
 import { renderAlternatePresentCharacters } from '../ui/alternatePresentCharacters.js';
 import { queueThoughtBasedExpressionsUpdate } from '../integration/thoughtBasedExpressions.js';
 import { isNpcProfilesActive, resolveNpcPortrait, uploadNpcAvatar } from '../npcProfiles/integration/index.js';
+import { updateAllNpcsButton } from '../ui/npcsTab.js';
 
 /**
  * Helper to generate lock icon HTML if setting is enabled
@@ -92,6 +93,7 @@ function getStatColor(percentage, lowColor, highColor, lowOpacity = 100, highOpa
  * Includes event listeners for editable character fields.
  */
 export function renderThoughts({ preserveScroll = false, useCommittedFallback = true } = {}) {
+    updateAllNpcsButton();
     renderAlternatePresentCharacters({ useCommittedFallback });
     queueThoughtBasedExpressionsUpdate();
 

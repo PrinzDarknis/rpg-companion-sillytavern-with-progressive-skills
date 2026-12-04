@@ -32,6 +32,8 @@
     "template.settingsModal.display.showUserStats": "顯示 user 屬性",
     "template.settingsModal.display.showInfoBox": "顯示資訊框",
     "template.settingsModal.display.showPresentCharacters": "顯示在場角色",
+    "template.settingsModal.display.showNpcsInOwnTab": "在獨立分頁中顯示 NPC",
+    "template.settingsModal.display.showNpcsInOwnTabNote": "將在場角色區塊移至獨立的「NPC」分頁，並提供「所有 NPC」按鈕。",
     "template.settingsModal.display.showBelowChatPresentCharacters": "顯示聊天下方的在場角色",
     "template.settingsModal.display.showBelowChatPresentCharactersNote": "在聊天下方顯示精簡的在場角色面板。",
     "template.settingsModal.display.thoughtBasedExpressions": "基於想法的表情",
@@ -207,5 +209,9 @@
     "musicPlayer.noMusic": "AI 會在適當時為場景建議音樂",
     "errors.parsingError": "RPG Companion 追蹤器解析錯誤！模型返回了不正確的格式。如果問題持續存在，請考慮更換生成模型。",
     "settings.recommendedModels.title": "推薦模型",
-    "settings.recommendedModels.description": "為了讓擴充功能正常運作，**不建議使用任何小於 20B 的模型，尤其是舊模型。**它最適合使用 SOTA 模型，例如 Deepseek、Claude、GPT 或 Gemini。"
+    "settings.recommendedModels.description": "為了讓擴充功能正常運作，**不建議使用任何小於 20B 的模型，尤其是舊模型。**它最適合使用 SOTA 模型，例如 Deepseek、Claude、GPT 或 Gemini。",
+    "npcProfiles.tabName": "NPC",
+    "npcProfiles.allNpcs": "所有 NPC",
+    "npcProfiles.allNpcsTitle": "顯示此聊天的所有 NPC",
+    "npcProfiles.allNpcsInactive": "僅在 NPC 檔案啟用時可用（分離或外部模式）"
 }

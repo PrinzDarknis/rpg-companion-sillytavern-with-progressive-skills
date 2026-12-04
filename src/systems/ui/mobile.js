@@ -9,6 +9,7 @@ import { closeMobilePanelWithAnimation, updateCollapseToggleIcon } from './layou
 import { setupDesktopTabs, removeDesktopTabs } from './desktop.js';
 import { i18n } from '../../core/i18n.js';
 import { hexToRgba } from './theme.js';
+import { placeNpcSection, npcsTabButtonHtml, createNpcsTabContent } from './npcsTab.js';
 
 /**
  * Updates the text labels of the mobile navigation tabs based on the current language.
@@ -35,6 +36,9 @@ export function updateMobileTabLabels() {
             case 'quests':
                 translationKey = 'global.quests';
                 break;
+            case 'npcs':
+                translationKey = 'npcProfiles.tabName';
+                break;
         }
 
         if (translationKey) {
@@ -51,6 +55,9 @@ export function updateMobileTabLabels() {
                     break;
                 case 'quests':
                     fallback = 'Quests';
+                    break;
+                case 'npcs':
+                    fallback = 'NPCs';
                     break;
             }
             const translation = i18n.getTranslation(translationKey) || fallback;
@@ -637,6 +644,10 @@ export function setupMobileTabs() {
         tabs.push('<button class="rpg-mobile-tab ' + (tabs.length === 0 ? 'active' : '') + '" data-tab="quests"><i class="fa-solid fa-scroll"></i><span>' + (i18n.getTranslation('global.quests') || 'Quests') + '</span></button>');
     }
 
+    // NPCs tab after Info (hidden; shown by placeNpcSection when the display setting showNpcsInOwnTab is on).
+    // Inserted last so the "first tab is active" logic above stays unchanged.
+    tabs.splice((hasStats ? 1 : 0) + (hasInfo ? 1 : 0), 0, npcsTabButtonHtml('rpg-mobile-tab'));
+
     const $tabNav = $('<div class="rpg-mobile-tabs">' + tabs.join('') + '</div>');
 
     // Determine which tab should be active
@@ -649,6 +660,7 @@ export function setupMobileTabs() {
     // Create tab content wrappers
     const $statsTab = $('<div class="rpg-mobile-tab-content ' + (firstTab === 'stats' ? 'active' : '') + '" data-tab-content="stats"></div>');
     const $infoTab = $('<div class="rpg-mobile-tab-content ' + (firstTab === 'info' ? 'active' : '') + '" data-tab-content="info"></div>');
+    const $npcsTab = createNpcsTabContent('rpg-mobile-tab-content');
     const $inventoryTab = $('<div class="rpg-mobile-tab-content ' + (firstTab === 'inventory' ? 'active' : '') + '" data-tab-content="inventory"></div>');
     const $questsTab = $('<div class="rpg-mobile-tab-content ' + (firstTab === 'quests' ? 'active' : '') + '" data-tab-content="quests"></div>');
 
@@ -694,6 +706,7 @@ export function setupMobileTabs() {
     // Tab buttons control visibility
     $mobileContainer.append($statsTab);
     $mobileContainer.append($infoTab);
+    $mobileContainer.append($npcsTab);
     $mobileContainer.append($inventoryTab);
     $mobileContainer.append($questsTab);
 
@@ -712,6 +725,8 @@ export function setupMobileTabs() {
         $mobileContainer.find('.rpg-mobile-tab-content').removeClass('active');
         $mobileContainer.find('[data-tab-content="' + tabName + '"]').addClass('active');
     });
+
+    placeNpcSection();
 }
 
 /**

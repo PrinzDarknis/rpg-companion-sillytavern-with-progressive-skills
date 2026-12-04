@@ -135,6 +135,7 @@ import {
     removeDesktopTabs,
     updateStripWidgets
 } from './src/systems/ui/desktop.js';
+import { placeNpcSection } from './src/systems/ui/npcsTab.js';
 import {
     removeAlternatePresentCharactersPanel,
     renderAlternatePresentCharacters
@@ -362,6 +363,12 @@ async function initUI() {
         saveSettings();
         updateSectionVisibility();
         renderThoughts();
+    });
+
+    $('#rpg-toggle-npcs-own-tab').on('change', function() {
+        extensionSettings.showNpcsInOwnTab = $(this).prop('checked');
+        saveSettings();
+        placeNpcSection();
     });
 
     $('#rpg-toggle-alt-present-characters').on('change', function() {
@@ -1117,6 +1124,7 @@ async function initUI() {
     $('#rpg-toggle-user-stats').prop('checked', extensionSettings.showUserStats);
     $('#rpg-toggle-info-box').prop('checked', extensionSettings.showInfoBox);
     $('#rpg-toggle-thoughts').prop('checked', extensionSettings.showCharacterThoughts);
+    $('#rpg-toggle-npcs-own-tab').prop('checked', extensionSettings.showNpcsInOwnTab === true);
     $('#rpg-toggle-alt-present-characters').prop('checked', extensionSettings.showAlternatePresentCharactersPanel ?? false);
     $('#rpg-toggle-thought-based-expressions').prop('checked', extensionSettings.enableThoughtBasedExpressions === true);
     $('#rpg-toggle-hide-default-expressions').prop('checked', extensionSettings.hideDefaultExpressionDisplay === true);

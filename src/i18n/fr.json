@@ -36,6 +36,8 @@
     "template.settingsModal.display.showInfoBoxNote": "Afficher le lieu, l'heure, la météo et les événements récents.",
     "template.settingsModal.display.showPresentCharacters": "Afficher Personnages Présents",
     "template.settingsModal.display.showPresentCharactersNote": "Afficher les portraits des personnages avec leurs pensées actuelles et leur statut.",
+    "template.settingsModal.display.showNpcsInOwnTab": "Afficher les PNJ dans un onglet dédié",
+    "template.settingsModal.display.showNpcsInOwnTabNote": "Déplace la section Personnages Présents dans un onglet « PNJ » avec un bouton « Tous les PNJ ».",
     "template.settingsModal.display.showBelowChatPresentCharacters": "Afficher les personnages sous le chat",
     "template.settingsModal.display.showBelowChatPresentCharactersNote": "Afficher un panneau compact des personnages présents sous le chat.",
     "template.settingsModal.display.thoughtBasedExpressions": "Expressions basées sur les pensées",
@@ -282,5 +284,9 @@
     "stats.con": "CON",
     "stats.int": "INT",
     "stats.wis": "VOL",
-    "stats.cha": "CHA"
+    "stats.cha": "CHA",
+    "npcProfiles.tabName": "PNJ",
+    "npcProfiles.allNpcs": "Tous les PNJ",
+    "npcProfiles.allNpcsTitle": "Afficher tous les PNJ de ce chat",
+    "npcProfiles.allNpcsInactive": "Disponible lorsque les profils de PNJ sont actifs (mode séparé ou externe)"
 }

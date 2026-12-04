@@ -20,6 +20,7 @@ export let extensionSettings = {
     showUserStats: true,
     showInfoBox: true,
     showCharacterThoughts: true,
+    showNpcsInOwnTab: false, // NPC Profiles: show the Present Characters section in an own "NPCs" tab
     showAlternatePresentCharactersPanel: false,
     enableThoughtBasedExpressions: false,
     hideDefaultExpressionDisplay: false,
