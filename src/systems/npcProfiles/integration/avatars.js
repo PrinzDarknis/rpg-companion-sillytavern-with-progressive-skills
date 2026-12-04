@@ -10,12 +10,13 @@
  */
 import { chat, getCurrentChatId, saveChatDebounced } from '../../../../../../../../script.js';
 import { saveBase64AsFile } from '../../../../../../../utils.js';
+import { deleteMediaFromServer } from '../../../../../../../chats.js';
 import { extensionSettings } from '../../../core/state.js';
 import { saveSettings } from '../../../core/persistence.js';
 import { resolvePresentCharacterPortrait } from '../../../utils/presentCharacters.js';
 import {
-    AVATAR_FOLDER, avatarFileName, findAvatarAdoptions, findProfileForName, isAvatarRef, isDataUri, parseImageDataUri,
-    profileAvatarFor,
+    AVATAR_FOLDER, avatarFileName, findAvatarAdoptions, findProfileForName, isAvatarRef, isDataUri, isServerImagePath,
+    parseImageDataUri, profileAvatarFor,
 } from '../avatars/index.js';
 import { namesEqual } from '../model/index.js';
 import { ACTION_TYPES, getCurrentNpcState, saveNpcUserAction } from '../store/index.js';
@@ -175,6 +176,44 @@ export function removeNpcProfileAvatar(npcId) {
         }
     }
     return removed;
+}
+
+/**
+ * Avatar compare dialog (NPC window, "Use new"): binds a generated image to the profile by id and sets it as the
+ * name-based avatar of its current name — the same result as the baseline generation.
+ * @param {string} npcId
+ * @param {string} url - Image path returned by `/sd`
+ * @returns {boolean} True when the profile was changed
+ */
+export function applyGeneratedNpcAvatar(npcId, url) {
+    if (!isNpcProfilesActive() || !isAvatarRef(url)) return false;
+    const profile = getCurrentNpcState(chat).profiles.find(p => p.id === npcId);
+    if (!profile) return false;
+    setNameAvatar(profile.name, url);
+    const result = saveNpcUserAction(chat, getProfilesConfig(), { type: ACTION_TYPES.SET_AVATAR, id: npcId, avatar: url });
+    if (result.ok) saveChatDebounced();
+    return result.ok;
+}
+
+/**
+ * Avatar compare dialog: deletes a discarded generated image from the server. Only files in the user's image folder,
+ * and never one that is still used as a name-based or profile avatar. Failures are only logged.
+ * @param {string} url
+ * @returns {Promise<boolean>} True when the file was deleted
+ */
+export async function deleteGeneratedAvatarFile(url) {
+    if (!isServerImagePath(url) || isAvatarInUse(url)) return false;
+    try {
+        return Boolean(await deleteMediaFromServer(url, true));
+    } catch (error) {
+        console.warn('[RPG Companion] NPC avatar: deleting a discarded image failed', error);
+        return false;
+    }
+}
+
+function isAvatarInUse(url) {
+    if (Object.values(extensionSettings.npcAvatars ?? {}).includes(url)) return true;
+    return getCurrentNpcState(chat).profiles.some(profile => profile.avatar === url);
 }
 
 function setNameAvatar(name, ref) {

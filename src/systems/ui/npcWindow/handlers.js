@@ -5,7 +5,6 @@
 import { extensionSettings, isGenerating } from '../../../core/state.js';
 import { safeGenerateRaw } from '../../../utils/responseExtractor.js';
 import { generateWithExternalAPI } from '../../generation/apiClient.js';
-import { regenerateAvatar } from '../../features/avatarGenerator.js';
 import { ACTION_TYPES, MEMORY_RESULTS, buildDetailActions, findProfileById } from '../../npcProfiles/index.js';
 import {
     createNpcMemoryNow, getNpcWindowState, removeNpcProfileAvatar, saveNpcActions, uploadNpcAvatarForProfile,
@@ -117,21 +116,6 @@ export function uploadAvatar(npcId) {
         });
         $input.trigger('click');
     });
-}
-
-/** Regenerates the avatar with the existing generator (the result binds itself to the profile). */
-export async function regenerateNpcAvatar(npcId) {
-    const profile = profileOf(npcId);
-    if (!profile) return false;
-    try {
-        const url = await regenerateAvatar(profile.name);
-        if (!url) toast('warning', t('regenerateFailed', { name: profile.name }));
-        return Boolean(url);
-    } catch (error) {
-        console.error('[RPG Companion] NPC avatar regeneration failed:', error);
-        toast('warning', t('regenerateFailed', { name: profile.name }));
-        return false;
-    }
 }
 
 /** "Create memory now": the memory request on the tracker's API path (not while a generation runs). */

@@ -9,6 +9,7 @@ import { eventSource, event_types } from '../../../../../../../../script.js';
 import { extensionSettings } from '../../../core/state.js';
 import { renderThoughts } from '../../rendering/thoughts.js';
 import { canStoreNpcActions, getNpcWindowState, refreshNpcCharacterThoughts } from '../../npcProfiles/integration/index.js';
+import { cancelAvatarCompare, handleAvatarCompareAction, isAvatarCompareOpen, startAvatarCompare } from './avatar-compare.js';
 import { readDraft, renderDetailView } from './detail-view.js';
 import * as actions from './handlers.js';
 import { renderListView } from './list-view.js';
@@ -52,6 +53,7 @@ export function openNpcWindow() {
 /** Closes the window and removes its DOM. */
 export function closeNpcWindow() {
     if (!current) return;
+    cancelAvatarCompare();
     current.$root.remove();
     current = null;
 }
@@ -123,7 +125,9 @@ function bindEvents($root) {
         if (event.target === $root[0]) closeNpcWindow();
     });
     $root.on('keydown', event => {
-        if (event.key === 'Escape') closeNpcWindow();
+        if (event.key !== 'Escape') return;
+        if (isAvatarCompareOpen()) cancelAvatarCompare();
+        else closeNpcWindow();
     });
     $root.on('submit', 'form.rpg-npc-window-form', event => {
         event.preventDefault();
@@ -144,6 +148,7 @@ function bindEvents($root) {
 }
 
 function handleAction(action, $el) {
+    if (handleAvatarCompareAction(action)) return undefined;
     const npcId = current.npcId;
     switch (action) {
         case 'close': return closeNpcWindow();
@@ -170,7 +175,7 @@ function handleAction(action, $el) {
         case 'create-memory': return runBusy(`memory:${npcId}`, () => actions.createMemoryNow(npcId));
         case 'upload-avatar': return runBusy(`upload:${npcId}`, () => actions.uploadAvatar(npcId));
         case 'remove-avatar': return afterChange(actions.removeAvatar(npcId));
-        case 'regenerate-avatar': return runBusy(`avatar:${npcId}`, () => actions.regenerateNpcAvatar(npcId));
+        case 'regenerate-avatar': return runBusy(`avatar:${npcId}`, () => regenerateAvatarWithCompare(npcId));
         case 'rename-location': {
             const $item = $el.closest('.rpg-npc-window-location');
             return afterChange(actions.renameLocation(String($item.attr('data-location')), $item.find('[data-location-name]').val()));
@@ -182,6 +187,23 @@ function handleAction(action, $el) {
         default:
             return undefined;
     }
+}
+
+/**
+ * "Regenerate": opens the avatar compare dialog (plan-npcs N11) over the window content once the candidate exists;
+ * nothing changes until the user chooses.
+ * @returns {Promise<false>} The window refreshes itself after a choice (`onDone`)
+ */
+async function regenerateAvatarWithCompare(npcId) {
+    const session = current;
+    await startAvatarCompare(npcId, {
+        $container: session.$root.find('.rpg-npc-window-content'),
+        isAlive: () => current === session,
+        onDone: changed => {
+            if (current === session) afterChange(changed);
+        },
+    });
+    return false;
 }
 
 /** For tests: the window root (or an empty set). */

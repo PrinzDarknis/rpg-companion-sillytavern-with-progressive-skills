@@ -8,3 +8,7 @@ export { buildNpcDetail } from './detail.js';
 export { buildDetailActions } from './detail-edits.js';
 export { findPanelProfile, mapPanelEdit } from './panel-edit.js';
 export { buildLocationList } from './location-list.js';
+export {
+    createCompareState, promptForRetry, setEditing, setEditedPrompt, startGenerating, failGenerating, setCandidate,
+    filesToDelete, markDeleted,
+} from './avatar-compare.js';
