@@ -1,17 +1,45 @@
-# RPG Companion Extension for SillyTavern
+# RPG Companion Extension for SillyTavern — Extended by PrinzDarknis
+
+> **This is an extended version of RPG Companion, maintained by [PrinzDarknis](https://github.com/PrinzDarknis).**
+> The [original extension](https://github.com/SpicyMarinara/rpg-companion-sillytavern) by Marinara is deprecated and
+> no longer actively developed. This fork keeps all original features and adds new ones (see
+> [Additional Features](#-additional-features-of-this-version)). Single features and fixes are also offered to the
+> original project as pull requests, but it is uncertain if and when they will be merged there.
 
 An immersive RPG extension for browsers that tracks character stats, scene information, and character thoughts in a beautiful, customizable UI panel. All automated! Works with any preset. Choose between Together or Separate generation modes for context and generation control.
 
 [![My Discord](https://img.shields.io/badge/Discord-Join%20Server-7289da)](https://discord.com/invite/KdAkTg94ME)
 [![Support Me](https://img.shields.io/badge/Ko--fi-Support%20Creator-ff5e5b)](https://ko-fi.com/marinara_spaghetti)
 
-## 🆕 What's New
+## ➕ Additional Features of this Version
 
-### DEPRECATED
+### 📈 Progressive Skills
 
-Moving on to developing the Marinara Engine frontend, the extension will now be maintained by the community!
+A new, independent tracker for skills of your character that grow naturally through play — by practice, training,
+study or achievements in the story. The classic Skills Section stays unchanged and can be used alongside.
 
-<https://github.com/Pasta-Devs/Marinara-Engine>
+- **Individually configured skills** with value, maximum, description, optional group and a natural-language
+  **growth condition** (e.g. "1–2 XP per training session; 3 XP for a won duel")
+- **Optional XP progression per skill** with a fixed threshold or a safe formula (e.g. `10 + floor(skill / 5)`),
+  automatic level-ups with XP overflow; skills without XP grow directly
+- **Optional free skill points**: a global pool earned in the story and spent by you on any skill — on the
+  dashboard or in the chat with a confirmation dialog
+- **The AI only proposes changes**; the extension validates, calculates and stores every value (limits, maximums,
+  no partial updates)
+- **Dashboard section** with value and XP bars, grouped skills, manual editing and an optional own "Skills" tab
+- **Compact update toast** listing the changes after each tracker update
+- **Import/export** of skill groups as JSON files
+- Per-swipe storage like all other trackers; requires the **Separate** or **External** generation mode
+
+📖 Full documentation (functions, settings, handling): [docs/progressive-skills.md](docs/progressive-skills.md)
+
+## ORIGINAL DEPRECATED
+
+The **original** RPG Companion by Marinara is deprecated: its author moved on to developing the Marinara Engine
+frontend (<https://github.com/Pasta-Devs/Marinara-Engine>) and handed the original extension over to the community.
+
+**This extended version is not deprecated** and is actively maintained by PrinzDarknis. It is based on the original
+version 3.7.4; its own version number starts at 1.0.0.
 
 ## 📥 Installation
 
@@ -21,7 +49,7 @@ Moving on to developing the Marinara Engine frontend, the extension will now be 
 
 3. Go to Install extension
 
-4. Copy-paste this link: <https://github.com/SpicyMarinara/rpg-companion-sillytavern>
+4. Copy-paste this link: <https://github.com/PrinzDarknis/rpg-companion-sillytavern-with-progressive-skills>
 
 5. Press Install for all users/Install just for me
 
