@@ -6,7 +6,7 @@
     "js": "index.js",
     "css": "style.css",
     "author": "Marinara, extended by PrinzDarknis",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "baseVersion": "3.7.4",
     "homePage": "https://github.com/PrinzDarknis/rpg-companion-sillytavern-with-progressive-skills"
 }

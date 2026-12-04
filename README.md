@@ -33,6 +33,26 @@ study or achievements in the story. The classic Skills Section stays unchanged a
 
 📖 Full documentation (functions, settings, handling): [docs/progressive-skills.md](docs/progressive-skills.md)
 
+### 🧑‍🤝‍🧑 Better NPCs
+
+Turns the NPCs of Present Characters into persistent **NPC profiles** per chat: an NPC keeps its data while it is
+not in the scene and continues where it left off when it returns.
+
+- **Persistent profiles** with a stable id: fields, stats, relationship and avatar survive absence and renames
+- **Default profile fields** (appearance, demeanor, personality, quirks, specials), combined with your custom fields
+- **Memories:** after each appearance a separate AI request writes one compact paragraph of what the NPC
+  experienced, with the in-chat time
+- **NPC context for the chat model:** present NPCs plus absent NPCs mentioned in the latest messages, including
+  their latest memories
+- **Location register:** remembers which NPCs were met where and reminds the chat model that they may (but need
+  not) appear at the current location
+- **Avatars per NPC id**, uploads stored as image files on the server instead of inside the chat file
+- **Optional own "NPCs" tab** with an **All NPCs** window: view, edit, delete and merge NPCs, manage avatars,
+  memories and locations
+- Per-swipe storage like all other trackers; requires the **Separate** or **External** generation mode
+
+📖 Full documentation (functions, settings, handling): [docs/better-npcs.md](docs/better-npcs.md)
+
 ## ORIGINAL DEPRECATED
 
 The **original** RPG Companion by Marinara is deprecated: its author moved on to developing the Marinara Engine
