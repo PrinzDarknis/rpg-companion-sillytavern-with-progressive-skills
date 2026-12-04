@@ -40,6 +40,7 @@ import {
     setInventoryContainer,
     setQuestsContainer,
     setMusicPlayerContainer,
+    setProgressiveSkillsContainer,
     clearSessionAvatarPrompts
 } from './src/core/state.js';
 import { loadSettings, saveSettings, saveChatData, loadChatData, updateMessageSwipeData, commitTrackerDataFromPriorMessage } from './src/core/persistence.js';
@@ -70,6 +71,8 @@ import {
 } from './src/systems/rendering/thoughts.js';
 import { renderInventory } from './src/systems/rendering/inventory.js';
 import { renderQuests } from './src/systems/rendering/quests.js';
+import { renderProgressiveSkills } from './src/systems/rendering/progressiveSkills.js';
+import { clearSpendProposals } from './src/systems/ui/progressiveSkillsSpendConfirm.js';
 import { renderMusicPlayer } from './src/systems/rendering/musicPlayer.js';
 import { toggleSnowflakes, initSnowflakes } from './src/systems/ui/snowflakes.js';
 import { toggleDynamicWeather, initWeatherEffects, updateWeatherEffect } from './src/systems/ui/weatherEffects.js';
@@ -315,6 +318,7 @@ async function initUI() {
     setInventoryContainer($('#rpg-inventory'));
     setQuestsContainer($('#rpg-quests'));
     setMusicPlayerContainer($('#rpg-music-player'));
+    setProgressiveSkillsContainer($('#rpg-progressive-skills'));
 
     // Re-apply translations to the entire body to catch all new elements from the template
     i18n.applyTranslations(document.body);
@@ -343,6 +347,7 @@ async function initUI() {
         extensionSettings.generationMode = String($(this).val());
         saveSettings();
         updateGenerationModeUI();
+        renderProgressiveSkills();
     });
 
     $('#rpg-toggle-user-stats').on('change', function() {
@@ -393,6 +398,11 @@ async function initUI() {
         extensionSettings.showQuests = $(this).prop('checked');
         saveSettings();
         updateSectionVisibility();
+    });
+
+    $('#rpg-toggle-pskills-update-toast').on('change', function() {
+        extensionSettings.showProgressiveSkillsUpdateToast = $(this).prop('checked');
+        saveSettings();
     });
 
     $('#rpg-toggle-lock-icons').on('change', function() {
@@ -1122,6 +1132,7 @@ async function initUI() {
     $('#rpg-toggle-hide-default-expressions').prop('checked', extensionSettings.hideDefaultExpressionDisplay === true);
     $('#rpg-toggle-inventory').prop('checked', extensionSettings.showInventory);
     $('#rpg-toggle-quests').prop('checked', extensionSettings.showQuests);
+    $('#rpg-toggle-pskills-update-toast').prop('checked', extensionSettings.showProgressiveSkillsUpdateToast !== false);
     $('#rpg-toggle-lock-icons').prop('checked', extensionSettings.showLockIcons ?? true);
     $('#rpg-toggle-thoughts-in-chat').prop('checked', extensionSettings.showThoughtsInChat);
     $('#rpg-toggle-inline-thoughts').prop('checked', (extensionSettings.thoughtsInChatStyle || 'corner') === 'inline');
@@ -1268,6 +1279,7 @@ async function initUI() {
 
     // Render initial data if available
     renderUserStats();
+    renderProgressiveSkills();
     renderInfoBox();
     renderThoughts();
     renderInventory();
@@ -1432,7 +1444,7 @@ jQuery(async () => {
                 [event_types.MESSAGE_RECEIVED]: onMessageReceived,
                 [event_types.GENERATION_STOPPED]: onGenerationEnded,
                 [event_types.GENERATION_ENDED]: onGenerationEnded,
-                [event_types.CHAT_CHANGED]: [onCharacterChanged, updatePersonaAvatar, restoreCheckpointOnLoad, clearSessionAvatarPrompts],
+                [event_types.CHAT_CHANGED]: [onCharacterChanged, updatePersonaAvatar, restoreCheckpointOnLoad, clearSessionAvatarPrompts, clearSpendProposals],
                 [event_types.CHAT_LOADED]: onChatLoaded,
                 [event_types.MESSAGE_DELETED]: onMessageDeleted,
                 [event_types.MESSAGE_SWIPE_DELETED]: onMessageDeleted,

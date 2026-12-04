@@ -3,6 +3,8 @@
  * Centralizes all extension state variables
  */
 
+import { createDefaultConfig as createProgressiveSkillsConfig } from '../systems/progressiveSkills/model/index.js';
+
 // Type imports
 /** @typedef {import('../types/inventory.js').InventoryV2} InventoryV2 */
 
@@ -23,6 +25,7 @@ export let extensionSettings = {
     hideDefaultExpressionDisplay: false,
     showInventory: true, // Show inventory section (v2 system)
     showQuests: true, // Show quests section
+    showProgressiveSkillsUpdateToast: true, // Compact toast with the Progressive Skills changes after each tracker update
     showThoughtsInChat: true, // Show thoughts overlay in chat
     thoughtsInChatStyle: 'corner', // 'corner' or 'inline'
     narratorMode: false, // Use character card as narrator instead of fixed character references
@@ -186,6 +189,8 @@ export let extensionSettings = {
                 recentEvents: { enabled: true, persistInHistory: false }
             }
         },
+        // Progressive Skills definitions + start values (disabled, no skills); per-chat state lives in the messages
+        progressiveSkills: createProgressiveSkillsConfig(),
         presentCharacters: {
             // Fixed fields (always shown)
             showEmoji: true,
@@ -310,7 +315,9 @@ export let extensionSettings = {
     presetManager: {
         // Map of preset ID to preset data (contains name and trackerConfig)
         presets: {},
-        // Map of character/group entity to preset ID (e.g., "char_0": "preset_123", "group_abc": "preset_456")
+        // Map of character/group entity to preset ID (e.g., "char_0": "preset_123", "group_abc": "preset_456").
+        // New character associations are stored in the character card (data.extensions.rpg_companion);
+        // "char_{id}" entries are only read as a fallback for associations saved by older versions.
         // Note: This is stored separately and NOT exported with presets
         characterAssociations: {},
         // Currently active preset ID
@@ -472,6 +479,7 @@ export let $thoughtsContainer = null;
 export let $inventoryContainer = null;
 export let $questsContainer = null;
 export let $musicPlayerContainer = null;
+export let $progressiveSkillsContainer = null;
 
 /**
  * State setters - provide controlled mutation of state variables
@@ -563,4 +571,8 @@ export function setQuestsContainer($element) {
 
 export function setMusicPlayerContainer($element) {
     $musicPlayerContainer = $element;
+}
+
+export function setProgressiveSkillsContainer($element) {
+    $progressiveSkillsContainer = $element;
 }

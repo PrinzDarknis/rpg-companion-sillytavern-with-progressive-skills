@@ -4224,6 +4224,12 @@ body:has(.rpg-panel.rpg-position-left) #sheld {
     font-weight: 600;
 }
 
+.rpg-preset-association-hint {
+    margin-top: 0.25em;
+    font-size: 0.8em;
+    opacity: 0.7;
+}
+
 /* Editor tabs */
 .rpg-editor-tabs {
     display: flex;
@@ -11927,4 +11933,483 @@ body.documentstyle .rpg-inline-thoughts {
 /* Optional: Damit das Feld beim Anklicken (Fokus) einen Effekt hat */
 .rpg-item-qty-edit:focus {
     outline: 1px solid var(--SmartThemeQuoteColor, #e94560);
+}
+
+/* ============================================
+   PROGRESSIVE SKILLS (read-only dashboard section)
+   ============================================ */
+/* Own content height (other sections share the rest); scrolls internally beyond half the tab height */
+.rpg-section.rpg-pskills-section {
+    flex: 0 1 auto;
+    max-height: 50%;
+}
+
+/* In the own "Skills" tab the section takes the whole tab (no half-height cap) */
+.rpg-tab-content[data-tab-content="skills"] .rpg-section.rpg-pskills-section,
+.rpg-mobile-tab-content[data-tab-content="skills"] .rpg-section.rpg-pskills-section {
+    flex: 1 1 auto;
+    max-height: none;
+}
+
+.rpg-pskills-section {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375em;
+    margin-top: 0.375em;
+    font-size: clamp(0.625rem, 0.6vw, 0.75rem);
+    color: var(--rpg-text);
+}
+
+.rpg-pskills-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5em;
+    flex-wrap: wrap;
+}
+
+.rpg-pskills-title {
+    margin: 0;
+    font-size: clamp(0.7rem, 0.7vw, 0.85rem);
+    font-weight: 700;
+    color: var(--rpg-highlight);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+.rpg-pskills-free-points {
+    padding: 0.125em 0.5em;
+    border: 1px solid var(--rpg-border);
+    border-radius: 0.25em;
+    background: var(--rpg-accent);
+}
+
+.rpg-pskills-free-points-value {
+    font-weight: 700;
+    color: var(--rpg-highlight);
+}
+
+.rpg-pskills-empty {
+    opacity: 0.7;
+    font-style: italic;
+}
+
+.rpg-pskills-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375em;
+}
+
+.rpg-pskills-group-title {
+    margin: 0.25em 0 0;
+    font-size: 0.85em;
+    font-weight: 600;
+    color: var(--rpg-text);
+    opacity: 0.85;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.rpg-pskills-list + .rpg-pskills-group-title {
+    margin-top: 0.625em;
+}
+
+.rpg-pskills-skill {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25em;
+    padding: 0.375em 0.5em;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--rpg-border);
+    border-radius: 0.25em;
+}
+
+.rpg-pskills-row,
+.rpg-pskills-xp-row {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5em;
+    min-width: 0;
+}
+
+.rpg-pskills-name {
+    flex: 1;
+    min-width: 0;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.rpg-pskills-level {
+    color: var(--rpg-highlight);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.rpg-pskills-status {
+    flex-shrink: 0;
+    padding: 0 0.375em;
+    border-radius: 0.25em;
+    font-size: 0.85em;
+    border: 1px solid var(--rpg-border);
+    opacity: 0.85;
+}
+
+.rpg-pskills-status-maxed {
+    border-color: var(--rpg-highlight);
+    color: var(--rpg-highlight);
+    opacity: 1;
+}
+
+.rpg-pskills-value {
+    flex-shrink: 0;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.rpg-pskills-bar {
+    position: relative;
+    width: 100%;
+    border-radius: 0.375em;
+    overflow: hidden;
+    background: rgba(0, 0, 0, 0.45);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-sizing: border-box;
+}
+
+.rpg-pskills-bar-xp {
+    height: clamp(5px, 0.7vh, 7px);
+}
+
+.rpg-pskills-bar-fill {
+    height: 100%;
+    background: var(--rpg-highlight);
+    opacity: 0.7;
+}
+
+.rpg-pskills-xp {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125em;
+    font-size: 0.9em;
+}
+
+.rpg-pskills-xp-value {
+    flex: 1;
+    font-variant-numeric: tabular-nums;
+}
+
+.rpg-pskills-xp-remaining {
+    flex-shrink: 0;
+    opacity: 0.75;
+}
+
+.rpg-pskills-hint {
+    color: var(--rpg-highlight);
+    font-style: italic;
+}
+
+.rpg-pskills-description summary {
+    cursor: pointer;
+    opacity: 0.75;
+    font-size: 0.9em;
+}
+
+.rpg-pskills-description-text {
+    padding-top: 0.25em;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    opacity: 0.9;
+}
+
+/* Progressive Skills — manual edit on the dashboard */
+.rpg-pskills-edit-btn,
+.rpg-pskills-spend-btn,
+.rpg-pskills-points-edit-btn {
+    flex-shrink: 0;
+    padding: 0.125em 0.375em;
+    background: transparent;
+    border: none;
+    color: var(--rpg-text);
+    opacity: 0.6;
+    cursor: pointer;
+}
+
+.rpg-pskills-edit-btn:hover,
+.rpg-pskills-edit-btn:focus-visible,
+.rpg-pskills-spend-btn:not(:disabled):hover,
+.rpg-pskills-spend-btn:not(:disabled):focus-visible,
+.rpg-pskills-points-edit-btn:hover,
+.rpg-pskills-points-edit-btn:focus-visible {
+    opacity: 1;
+    color: var(--rpg-highlight);
+}
+
+.rpg-pskills-spend-btn:disabled {
+    opacity: 0.25;
+    cursor: default;
+}
+
+.rpg-pskills-edit-form,
+.rpg-pskills-spend-form,
+.rpg-pskills-points-form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 0.375em;
+    margin: 0.25em 0;
+}
+
+.rpg-pskills-edit-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125em;
+}
+
+.rpg-pskills-edit-field input {
+    width: 5em;
+    padding: 0.25em;
+    background: var(--rpg-bg);
+    border: 1px solid var(--rpg-border);
+    border-radius: 0.25em;
+    color: var(--rpg-text);
+}
+
+.rpg-pskills-edit-save,
+.rpg-pskills-edit-cancel,
+.rpg-pskills-spend-save,
+.rpg-pskills-spend-cancel,
+.rpg-pskills-points-save,
+.rpg-pskills-points-cancel {
+    padding: 0.25em 0.625em;
+    background: var(--rpg-accent);
+    border: 1px solid var(--rpg-border);
+    border-radius: 0.25em;
+    color: var(--rpg-text);
+    cursor: pointer;
+}
+
+.rpg-pskills-edit-save:hover,
+.rpg-pskills-edit-cancel:hover,
+.rpg-pskills-spend-save:hover,
+.rpg-pskills-spend-cancel:hover,
+.rpg-pskills-points-save:hover,
+.rpg-pskills-points-cancel:hover {
+    border-color: var(--rpg-highlight);
+}
+
+.rpg-pskills-edit-error {
+    flex-basis: 100%;
+    color: var(--rpg-highlight);
+}
+
+.rpg-pskills-spend-form .rpg-pskills-hint {
+    align-self: center;
+}
+
+/* Progressive Skills — confirmation toast for point spends proposed by the model */
+.rpg-pskills-proposal-buttons {
+    display: flex;
+    gap: 0.5em;
+    margin-top: 0.5em;
+}
+
+.rpg-pskills-proposal-buttons .menu_button {
+    margin: 0;
+}
+
+/* Progressive Skills — tracker editor tab */
+.rpg-pskills-ed-hidden {
+    display: none !important;
+}
+
+.rpg-pskills-ed-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125em;
+    margin: 0.375em 0;
+    flex: 1;
+    min-width: 0;
+}
+
+.rpg-pskills-ed-field label {
+    font-size: 0.9em;
+    color: var(--rpg-text);
+    opacity: 0.9;
+}
+
+.rpg-pskills-ed-field textarea {
+    resize: vertical;
+}
+
+.rpg-pskills-ed-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75em;
+}
+
+.rpg-pskills-ed-grid .rpg-pskills-ed-field {
+    flex: 1 1 8em;
+}
+
+.rpg-pskills-editor .rpg-pskills-ed-invalid {
+    border-color: var(--rpg-highlight);
+    box-shadow: 0 0 0 1px var(--rpg-highlight);
+}
+
+.rpg-pskills-ed-skills {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75em;
+    margin-bottom: 0.75em;
+}
+
+.rpg-pskills-ed-skill {
+    padding: 0.5em 0.75em;
+    background: var(--rpg-accent);
+    border: 1px solid var(--rpg-border);
+    border-radius: 0.375em;
+}
+
+.rpg-pskills-ed-skill.rpg-pskills-ed-has-errors {
+    border-color: var(--rpg-highlight);
+}
+
+.rpg-pskills-ed-skill-summary,
+.rpg-pskills-ed-group-summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--rpg-text);
+}
+
+.rpg-pskills-ed-skill[open] > .rpg-pskills-ed-skill-summary {
+    margin-bottom: 0.25em;
+}
+
+.rpg-pskills-ed-summary-error {
+    display: none;
+    margin-left: 0.5em;
+    color: var(--rpg-highlight);
+}
+
+.rpg-pskills-ed-has-errors > .rpg-pskills-ed-skill-summary .rpg-pskills-ed-summary-error {
+    display: inline-block;
+}
+
+.rpg-pskills-ed-group {
+    padding: 0.5em 0.75em;
+    border: 1px dashed var(--rpg-border);
+    border-radius: 0.375em;
+}
+
+/* Import (Skills heading) and group export (group summary): subtle icon buttons (step 15) */
+.rpg-pskills-ed-skills-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5em;
+}
+
+.rpg-pskills-ed-icon-btn {
+    padding: 0.15em 0.4em;
+    border: none;
+    border-radius: 0.25em;
+    background: transparent;
+    color: var(--rpg-text);
+    font-size: 0.9rem;
+    line-height: 1;
+    opacity: 0.55;
+    cursor: pointer;
+}
+
+.rpg-pskills-ed-icon-btn:hover,
+.rpg-pskills-ed-icon-btn:focus-visible {
+    opacity: 1;
+    background: var(--rpg-accent);
+}
+
+/* float keeps the summary a list item, so its disclosure marker stays */
+.rpg-pskills-ed-export-group {
+    float: right;
+}
+
+.rpg-pskills-ed-group-skills {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75em;
+    margin-top: 0.5em;
+}
+
+.rpg-pskills-ed-skill-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 0.5em;
+}
+
+.rpg-pskills-ed-skill-header .rpg-pskills-ed-field {
+    flex: 1 1 8em;
+}
+
+.rpg-pskills-ed-id {
+    font-size: 0.8em;
+    opacity: 0.6;
+    padding-bottom: 0.75em;
+    white-space: nowrap;
+}
+
+.rpg-pskills-ed-delete {
+    margin-bottom: 0.5em;
+    padding: 0.375em 0.5em;
+    background: transparent;
+    border: 1px solid var(--rpg-border);
+    border-radius: 0.25em;
+    color: var(--rpg-text);
+    cursor: pointer;
+}
+
+.rpg-pskills-ed-delete:hover {
+    border-color: var(--rpg-highlight);
+    color: var(--rpg-highlight);
+}
+
+.rpg-pskills-ed-add {
+    display: flex;
+    gap: 0.5em;
+    align-items: center;
+}
+
+.rpg-pskills-ed-add .rpg-text-input {
+    flex: 1;
+    margin-top: 0;
+}
+
+.rpg-pskills-ed-add .rpg-btn-secondary {
+    flex-shrink: 0;
+}
+
+.rpg-pskills-ed-errors,
+.rpg-pskills-ed-diagnostics {
+    margin: 0.25em 0;
+    padding-left: 1.25em;
+    font-size: 0.85em;
+}
+
+.rpg-pskills-ed-errors:empty,
+.rpg-pskills-ed-diagnostics:empty {
+    display: none;
+}
+
+.rpg-pskills-ed-errors li,
+.rpg-pskills-ed-diag-fatal {
+    color: var(--rpg-highlight);
+}
+
+.rpg-pskills-ed-diag-recovered {
+    color: var(--rpg-text);
+    opacity: 0.85;
+}
+
+.rpg-pskills-ed-empty {
+    opacity: 0.7;
+    font-style: italic;
 }

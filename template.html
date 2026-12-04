@@ -69,6 +69,11 @@
                     <!-- Content will be populated by JavaScript -->
                 </div>
 
+                <!-- Progressive Skills Section (shown only when the feature is active) -->
+                <div id="rpg-progressive-skills" class="rpg-section rpg-pskills-section" style="display: none;">
+                    <!-- Content will be populated by JavaScript -->
+                </div>
+
                 <!-- Divider after User Stats -->
                 <div id="rpg-divider-stats" class="rpg-divider"></div>
 
@@ -455,6 +460,15 @@
                 <small style="display: block; margin-left: 24px; margin-top: -8px; color: #888; font-size: 11px;"
                     data-i18n-key="template.settingsModal.display.showQuestsNote">
                     Manage main and optional quests with objectives.
+                </small>
+
+                <label class="checkbox_label">
+                    <input type="checkbox" id="rpg-toggle-pskills-update-toast" />
+                    <span data-i18n-key="template.settingsModal.display.showProgressiveSkillsUpdateToast">Show Progressive Skills Update Toast</span>
+                </label>
+                <small style="display: block; margin-left: 24px; margin-top: -8px; color: #888; font-size: 11px;"
+                    data-i18n-key="template.settingsModal.display.showProgressiveSkillsUpdateToastNote">
+                    After each tracker update, briefly list the skill changes (e.g. "Sword +5 XP · +1 Point").
                 </small>
 
                 <label class="checkbox_label">
@@ -997,6 +1011,7 @@
                     <input type="checkbox" id="rpg-preset-associate">
                     <span data-i18n-key="preset.useThisPresetFor">Use this preset for: </span><strong id="rpg-preset-entity-name">Character</strong>
                 </label>
+                <div class="rpg-preset-association-hint" data-i18n-key="preset.chatOnlyHint">Without the checkbox, the preset is saved for this chat only.</div>
             </div>
         </div>
 
@@ -1018,6 +1033,10 @@
                 <i class="fa-solid fa-clock-rotate-left"></i> <span
                     data-i18n-key="template.trackerEditorModal.tabs.historyPersistence">History Persistence</span>
             </button>
+            <button class="rpg-editor-tab" data-tab="progressiveSkills">
+                <i class="fa-solid fa-chart-line"></i> <span
+                    data-i18n-key="template.trackerEditorModal.tabs.progressiveSkills">Progressive Skills</span>
+            </button>
         </div>
 
         <div class="rpg-settings-popup-body">
@@ -1026,6 +1045,7 @@
             <div id="rpg-editor-tab-infoBox" class="rpg-editor-tab-content" style="display: none;"></div>
             <div id="rpg-editor-tab-presentCharacters" class="rpg-editor-tab-content" style="display: none;"></div>
             <div id="rpg-editor-tab-historyPersistence" class="rpg-editor-tab-content" style="display: none;"></div>
+            <div id="rpg-editor-tab-progressiveSkills" class="rpg-editor-tab-content" style="display: none;"></div>
         </div>
 
         <footer class="rpg-settings-popup-footer">
