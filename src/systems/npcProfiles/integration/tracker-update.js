@@ -5,17 +5,19 @@
  */
 import { getSwipeData } from '../../../core/persistence.js';
 import { combineWithSeed, mapCharactersToAnalysis, rebuildCharacters, seedFromCharacters } from '../ai/index.js';
+import { readLocationName } from '../locations/index.js';
 import { deriveNpcState, getNpcPayload, isAssistantMessage, saveNpcTurn } from '../store/index.js';
-import { getNpcSchema, getProfilesConfig, isNpcProfilesActive } from './active.js';
+import { getNpcSchema, getProfilesConfig, isNpcLocationsActive, isNpcProfilesActive } from './active.js';
 
 /**
  * @param {object[]} chat
  * @param {number} messageIndex - Assistant message receiving the tracker data
  * @param {string|object[]} charactersJson - Parsed `characterThoughts` (JSON string of the characters array)
+ * @param {string|object|null} [infoBox] - Parsed `infoBox` of the same response (location register, spec §12)
  * @returns {string|null} Rebuilt `characterThoughts` JSON, or null → keep the response as it is (feature inactive,
  *   no assistant message, no characters array)
  */
-export function processNpcTrackerResponse(chat, messageIndex, charactersJson) {
+export function processNpcTrackerResponse(chat, messageIndex, charactersJson, infoBox = null) {
     if (!isNpcProfilesActive() || !isAssistantMessage(chat?.[messageIndex])) return null;
     const characters = parseCharacters(charactersJson);
     if (!characters) return null;
@@ -32,6 +34,8 @@ export function processNpcTrackerResponse(chat, messageIndex, charactersJson) {
 
     const mapped = mapCharactersToAnalysis(characters, base, schema);
     const analysis = seed ? combineWithSeed(seed, mapped.analysis) : mapped.analysis;
+    const location = isNpcLocationsActive() ? readLocationName(infoBox) : null;
+    if (location) analysis.location = location;
     const saved = saveNpcTurn(chat, messageIndex, getProfilesConfig(), analysis);
     if (!saved) return null;
     if (mapped.rejected.length > 0) console.debug('[RPG Companion] NPC profiles: ignored model values', mapped.rejected);

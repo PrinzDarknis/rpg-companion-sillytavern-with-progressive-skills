@@ -20,6 +20,18 @@ export function isNpcProfilesActive() {
         && getProfilesConfig().enabled;
 }
 
+/**
+ * Location register (spec §12): active while the feature is active, `profiles.locations.enabled` is set and the Info
+ * Box with its `location` widget is shown (the source of the location).
+ * @returns {boolean}
+ */
+export function isNpcLocationsActive() {
+    return isNpcProfilesActive()
+        && getProfilesConfig().locations.enabled
+        && Boolean(extensionSettings.showInfoBox)
+        && Boolean(extensionSettings.trackerConfig?.infoBox?.widgets?.location?.enabled);
+}
+
 /** @returns {object} Tracker contract schema of the active preset (see buildNpcSchema). */
 export function getNpcSchema() {
     return buildNpcSchema(extensionSettings.trackerConfig?.presentCharacters);

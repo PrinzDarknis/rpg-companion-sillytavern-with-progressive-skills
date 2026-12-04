@@ -292,10 +292,11 @@ export async function updateRPGData(renderUserStats, renderInfoBox, renderThough
                 parsedData.characterThoughts = removeLocks(parsedData.characterThoughts);
             }
 
-            // NPC Profiles: map the characters onto the persistent profiles (stored on the message swipe) and use
-            // the rebuilt array (ids, all tracked fields) as characterThoughts; null while the feature is inactive
+            // NPC Profiles: map the characters onto the persistent profiles (stored on the message swipe, incl. the
+            // Info Box location for the location register) and use the rebuilt array (ids, all tracked fields) as
+            // characterThoughts; null while the feature is inactive
             if (parsedData.characterThoughts) {
-                const npcCharacters = processNpcTrackerResponse(chat, chat.length - 1, parsedData.characterThoughts);
+                const npcCharacters = processNpcTrackerResponse(chat, chat.length - 1, parsedData.characterThoughts, parsedData.infoBox);
                 if (npcCharacters !== null) {
                     parsedData.characterThoughts = npcCharacters;
                 }

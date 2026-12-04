@@ -6,6 +6,7 @@ export {
     getSelectedSwipeId, isAssistantMessage, isNpcPayload, createEmptyPayload, getNpcPayload, setNpcPayload,
 } from './swipe-payload.js';
 export { applyAnalysis, applyPresence } from './apply-analysis.js';
+export { applyLocationVisit } from './apply-location.js';
 export { applyMemory } from './apply-memory.js';
 export { applyUserAction } from './apply-action.js';
 export { applyPayload } from './apply-payload.js';

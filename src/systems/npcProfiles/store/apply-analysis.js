@@ -2,9 +2,10 @@
  * NPC Profiles — applying the tracker-update part of a payload (`payload.analysis`) to a state.
  *
  * Values were validated when the delta was created (N03), so replay applies them as stored — a later preset switch
- * must not drop stored data. Order: created → renamed → updates → presence (present, left).
+ * must not drop stored data. Order: created → renamed → updates → presence (present, left) → location (register).
  */
 import { applyProfileUpdate, createProfile, renameProfile, reserveNpcId } from '../model/index.js';
+import { applyLocationVisit } from './apply-location.js';
 
 /**
  * @param {object} state - Derived state before this turn
@@ -29,6 +30,11 @@ export function applyAnalysis(state, analysis, turn) {
     }
     if (Array.isArray(analysis.present) || Array.isArray(analysis.left)) {
         next = applyPresence(next, list(analysis.present), list(analysis.left), turn);
+    }
+    if (typeof analysis.location === 'string') {
+        const known = new Set(next.profiles.map(p => p.id));
+        const met = [...new Set([...next.presentIds, ...list(analysis.left).filter(id => known.has(id))])];
+        next = applyLocationVisit(next, analysis.location, met, turn);
     }
     return next;
 }

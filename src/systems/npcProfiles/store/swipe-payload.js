@@ -5,10 +5,11 @@
  *   { v: PAYLOAD_VERSION,
  *     analysis: { created: [{id, name, emoji}], renamed: [{id, name}],
  *                 updates: [{id, fields?, stats?, relationship?, emoji?}],
- *                 present: [ids], left: [ids] } | null,     // result of this turn's tracker update
+ *                 present: [ids], left: [ids],
+                 location?: "name" } | null,               // result of this turn's tracker update (location: register)
  *     memories: [ { npcId, mode: 'new'|'merge', text, timeFrom, timeTo, fromTurn, toTurn } ],
  *     actions:  [ user actions in order, see ACTION_TYPES ] }
- * Unknown keys are kept and ignored (later steps add e.g. the location of the turn).
+ * Unknown keys are kept and ignored.
  *
  * Stored like the existing tracker data, keyed by swipe id and mirrored into both places:
  *   message.extra[STORE_KEY][swipeId] and message.swipe_info[swipeId].extra[STORE_KEY][swipeId]

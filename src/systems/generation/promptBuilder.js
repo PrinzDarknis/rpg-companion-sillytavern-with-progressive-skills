@@ -15,7 +15,7 @@ import {
 } from './jsonPromptHelpers.js';
 import { applyLocks } from './lockManager.js';
 import { isPresentCharactersEnabled } from '../../utils/presentCharacters.js';
-import { getNpcProfileRules, getNpcPreviousCharacters, getNpcContextBlock } from '../npcProfiles/integration/index.js';
+import { getNpcProfileRules, getNpcLocationRules, getNpcPreviousCharacters, getNpcContextBlock } from '../npcProfiles/integration/index.js';
 
 // Type imports
 /** @typedef {import('../../types/inventory.js').InventoryV2} InventoryV2 */
@@ -394,9 +394,10 @@ export function generateTrackerInstructions(includeHtmlPrompt = true, includeCon
 
             instructions += '\n}\n```\n\nDo NOT output multiple separate JSON objects. Everything must be in ONE unified object with the keys shown above.';
 
-            // NPC Profiles: rules for ids, changed-only fields and "left" ('' while inactive)
+            // NPC Profiles: rules for ids, changed-only fields and "left", known locations ('' while inactive)
             if (isPresentCharactersEnabled()) {
                 instructions += getNpcProfileRules();
+                instructions += getNpcLocationRules();
             }
         }
 

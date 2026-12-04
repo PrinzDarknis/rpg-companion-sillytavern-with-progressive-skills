@@ -4,8 +4,9 @@
  */
 import { chat } from '../../../../../../../../script.js';
 import { buildProfileCharactersInstruction, NPC_PROFILE_RULES, rebuildCharacters } from '../ai/index.js';
+import { buildLocationRules, knownLocationNames } from '../locations/index.js';
 import { deriveNpcState } from '../store/index.js';
-import { getNpcSchema, isNpcProfilesActive } from './active.js';
+import { getNpcSchema, isNpcLocationsActive, isNpcProfilesActive } from './active.js';
 import { generationBaseIndex } from './generation-base.js';
 
 /** @returns {string|null} The `characters` skeleton with ids and all tracked fields, or null (baseline skeleton). */
@@ -16,6 +17,15 @@ export function getNpcCharactersInstruction() {
 /** @returns {string} Rules for ids, changed-only fields and `left`, or '' while inactive. */
 export function getNpcProfileRules() {
     return isNpcProfilesActive() ? NPC_PROFILE_RULES : '';
+}
+
+/**
+ * Known location names with the rule to reuse the exact name (spec §8). Base = state before the analysed message.
+ * @returns {string} Rules text, or '' while the register is inactive or no location is known yet
+ */
+export function getNpcLocationRules() {
+    if (!isNpcLocationsActive() || !Array.isArray(chat)) return '';
+    return buildLocationRules(knownLocationNames(deriveNpcState(chat, generationBaseIndex(chat))));
 }
 
 /**

@@ -1,11 +1,13 @@
 /**
- * NPC Profiles — NPC part of the chat request context in separate/external mode (`generateContextualSummary`).
+ * NPC Profiles — NPC part of the chat request context in separate/external mode (`generateContextualSummary`), which
+ * is rebuilt for every generation: present/mentioned NPCs and, when due, the location hint (spec §12).
  */
 import { chat } from '../../../../../../../../script.js';
 import { committedTrackerData } from '../../../core/state.js';
 import { buildNpcContextBlock, findMentionedProfiles } from '../ai/index.js';
-import { deriveNpcState } from '../store/index.js';
-import { getNpcSchema, getProfilesConfig, isNpcProfilesActive } from './active.js';
+import { buildLocationHint, isLocationHintDue, locationHintCandidates } from '../locations/index.js';
+import { deriveNpcState, isAssistantMessage } from '../store/index.js';
+import { getNpcSchema, getProfilesConfig, isNpcLocationsActive, isNpcProfilesActive } from './active.js';
 import { generationBaseIndex } from './generation-base.js';
 
 /** Recent texts searched for mentions: the latest user message and the last 2 messages before the base. */
@@ -22,10 +24,20 @@ export function getNpcContextBlock() {
     const present = state.presentIds.map(id => state.profiles.find(p => p.id === id)).filter(Boolean);
     const absent = state.profiles.filter(p => !state.presentIds.includes(p.id));
     const mentioned = findMentionedProfiles(absent, recentTexts(chat, base));
-    return buildNpcContextBlock({
+    const block = buildNpcContextBlock({
         present, mentioned, schema: getNpcSchema(), injectLast: getProfilesConfig().memory.injectLast,
         thoughtsById: lastThoughts(),
     });
+    const hint = locationHint(state, base);
+    return block && hint ? `${block}\n${hint}` : block || hint;
+}
+
+/** The location hint when due for this generation ('' otherwise). */
+function locationHint(state, base) {
+    if (!isNpcLocationsActive()) return '';
+    const lastTurn = chat.slice(0, base).findLastIndex(isAssistantMessage);
+    if (!isLocationHintDue(state, lastTurn, getProfilesConfig().locations.hintEveryTurns)) return '';
+    return buildLocationHint(locationHintCandidates(state));
 }
 
 function recentTexts(messages, base) {
