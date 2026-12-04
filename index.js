@@ -135,7 +135,8 @@ import {
     removeDesktopTabs,
     updateStripWidgets
 } from './src/systems/ui/desktop.js';
-import { placeNpcSection } from './src/systems/ui/npcsTab.js';
+import { placeNpcSection, setAllNpcsWindowOpener } from './src/systems/ui/npcsTab.js';
+import { openNpcWindow } from './src/systems/ui/npcWindow/index.js';
 import {
     removeAlternatePresentCharactersPanel,
     renderAlternatePresentCharacters
@@ -293,6 +294,9 @@ async function initUI() {
 
     // Append panel to body - positioning handled by CSS
     $('body').append(templateHtml);
+
+    // NPC Profiles: the "All NPCs" button of the own NPCs tab opens the NPC window
+    setAllNpcsWindowOpener(openNpcWindow);
 
     // Add mobile toggle button (FAB - Floating Action Button)
     const theme = extensionSettings.theme || 'default';

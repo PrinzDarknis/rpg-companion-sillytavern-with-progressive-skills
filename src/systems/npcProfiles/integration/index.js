@@ -9,4 +9,8 @@ export { generationBaseIndex } from './generation-base.js';
 export { collectNpcMemoryJobs, runNpcMemoryJobs, createNpcMemoryNow } from './memory.js';
 export {
     getNpcProfileAvatar, resolveNpcPortrait, storeNpcAvatarImage, bindNpcProfileAvatar, uploadNpcAvatar, adoptNpcAvatars,
+    resolveProfilePortrait, uploadNpcAvatarForProfile, removeNpcProfileAvatar,
 } from './avatars.js';
+export { getNpcWindowState, canStoreNpcActions, saveNpcActions } from './actions.js';
+export { refreshNpcCharacterThoughts } from './display.js';
+export { handleNpcPanelEdit, handleNpcPanelRemove, handleNpcPanelAdd } from './panel.js';

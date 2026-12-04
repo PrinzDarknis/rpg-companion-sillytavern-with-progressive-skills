@@ -21,6 +21,7 @@ export const ACTION_TYPES = Object.freeze({
     DELETE_MEMORY: 'delete-memory', // { id, index }
     RENAME_LOCATION: 'rename-location', // { name, newName }
     MERGE_LOCATIONS: 'merge-locations', // { targetName, sourceName }
+    PRESENCE: 'presence',           // { id, present: boolean }  (panel: add to / remove from the scene)
 });
 
 /** Result code of saveNpcUserAction: the chat has no assistant message that could carry the action. */

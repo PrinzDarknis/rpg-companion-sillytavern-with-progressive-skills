@@ -78,9 +78,27 @@ function reduce(state, action, turn) {
                 locations: state.locations.filter(l => l !== source).map(l => (l === target ? mergeLocations(target, source) : l)),
             };
         }
+        case ACTION_TYPES.PRESENCE:
+            return has(action.id) && typeof action.present === 'boolean' ? setPresence(state, action.id, action.present, turn) : state;
         default:
             return state;
     }
+}
+
+/**
+ * Adds an NPC to the scene (seen at `turn`, a new appearance segment unless one is open) or removes it (the segment
+ * stays open, so the absence trigger creates its memory later). No change → the same state.
+ */
+function setPresence(state, id, present, turn) {
+    const isPresent = state.presentIds.includes(id);
+    if (present === isPresent) return state;
+    if (!present) return { ...state, presentIds: state.presentIds.filter(other => other !== id) };
+    const next = mapProfile(state, id, p => ({
+        ...p,
+        lastSeenTurn: Math.max(p.lastSeenTurn, turn),
+        segmentStartTurn: p.segmentStartTurn ?? turn,
+    }));
+    return { ...next, presentIds: [...state.presentIds, id] };
 }
 
 function editMemory(state, action, fn) {
