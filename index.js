@@ -138,6 +138,8 @@ import {
     removeDesktopTabs,
     updateStripWidgets
 } from './src/systems/ui/desktop.js';
+import { placeNpcSection, setAllNpcsWindowOpener } from './src/systems/ui/npcsTab.js';
+import { openNpcWindow } from './src/systems/ui/npcWindow/index.js';
 import {
     removeAlternatePresentCharactersPanel,
     renderAlternatePresentCharacters
@@ -296,6 +298,9 @@ async function initUI() {
     // Append panel to body - positioning handled by CSS
     $('body').append(templateHtml);
 
+    // NPC Profiles: the "All NPCs" button of the own NPCs tab opens the NPC window
+    setAllNpcsWindowOpener(openNpcWindow);
+
     // Add mobile toggle button (FAB - Floating Action Button)
     const theme = extensionSettings.theme || 'default';
     const mobileToggleHtml = `
@@ -367,6 +372,12 @@ async function initUI() {
         saveSettings();
         updateSectionVisibility();
         renderThoughts();
+    });
+
+    $('#rpg-toggle-npcs-own-tab').on('change', function() {
+        extensionSettings.showNpcsInOwnTab = $(this).prop('checked');
+        saveSettings();
+        placeNpcSection();
     });
 
     $('#rpg-toggle-alt-present-characters').on('change', function() {
@@ -1127,6 +1138,7 @@ async function initUI() {
     $('#rpg-toggle-user-stats').prop('checked', extensionSettings.showUserStats);
     $('#rpg-toggle-info-box').prop('checked', extensionSettings.showInfoBox);
     $('#rpg-toggle-thoughts').prop('checked', extensionSettings.showCharacterThoughts);
+    $('#rpg-toggle-npcs-own-tab').prop('checked', extensionSettings.showNpcsInOwnTab === true);
     $('#rpg-toggle-alt-present-characters').prop('checked', extensionSettings.showAlternatePresentCharactersPanel ?? false);
     $('#rpg-toggle-thought-based-expressions').prop('checked', extensionSettings.enableThoughtBasedExpressions === true);
     $('#rpg-toggle-hide-default-expressions').prop('checked', extensionSettings.hideDefaultExpressionDisplay === true);

@@ -2,10 +2,10 @@ import { extensionSettings } from '../../core/state.js';
 import { i18n } from '../../core/i18n.js';
 import { getThoughtBasedExpressionPortraitForCharacter } from '../../utils/thoughtBasedExpressionPortraits.js';
 import { getSafeImageSrc } from '../../utils/imageUrls.js';
+import { resolveNpcPortrait } from '../npcProfiles/integration/index.js';
 import {
     getPresentCharactersTrackerData,
-    parsePresentCharacters,
-    resolvePresentCharacterPortrait
+    parsePresentCharacters
 } from '../../utils/presentCharacters.js';
 
 const PANEL_ID = 'rpg-alt-present-characters';
@@ -51,7 +51,7 @@ function handlePortraitLoadError() {
 function createAlternatePresentCharacterCard(character) {
     const rawPortrait = (extensionSettings.enableThoughtBasedExpressions
         ? getThoughtBasedExpressionPortraitForCharacter(character.name)
-        : null) || resolvePresentCharacterPortrait(character.name);
+        : null) || resolveNpcPortrait(character.name);
     const portrait = getSafeImageSrc(rawPortrait);
     const name = String(character.name || '');
 

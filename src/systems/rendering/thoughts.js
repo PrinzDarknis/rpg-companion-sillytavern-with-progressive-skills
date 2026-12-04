@@ -17,12 +17,15 @@ import {
     stripBrackets,
     extractFieldValue,
     toSnakeCase,
-    getPresentCharactersTrackerData,
-    resolvePresentCharacterPortrait
+    getPresentCharactersTrackerData
 } from '../../utils/presentCharacters.js';
 import { isItemLocked, setItemLock } from '../generation/lockManager.js';
 import { renderAlternatePresentCharacters } from '../ui/alternatePresentCharacters.js';
 import { queueThoughtBasedExpressionsUpdate } from '../integration/thoughtBasedExpressions.js';
+import {
+    handleNpcPanelAdd, handleNpcPanelEdit, handleNpcPanelRemove, isNpcProfilesActive, resolveNpcPortrait, uploadNpcAvatar,
+} from '../npcProfiles/integration/index.js';
+import { updateAllNpcsButton } from '../ui/npcsTab.js';
 
 /**
  * Helper to generate lock icon HTML if setting is enabled
@@ -92,6 +95,7 @@ function getStatColor(percentage, lowColor, highColor, lowOpacity = 100, highOpa
  * Includes event listeners for editable character fields.
  */
 export function renderThoughts({ preserveScroll = false, useCommittedFallback = true } = {}) {
+    updateAllNpcsButton();
     renderAlternatePresentCharacters({ useCommittedFallback });
     queueThoughtBasedExpressionsUpdate();
 
@@ -357,7 +361,7 @@ export function renderThoughts({ preserveScroll = false, useCommittedFallback = 
                 debugLog(`[RPG Thoughts] Building HTML for character ${characterIndex}/${presentCharacters.length}:`, char.name);
 
                 debugLog(`[RPG Thoughts] Looking up avatar for: ${char.name}`);
-                const characterPortrait = resolvePresentCharacterPortrait(char.name);
+                const characterPortrait = resolveNpcPortrait(char.name);
 
                 debugLog(`[RPG Thoughts] Final avatar for ${char.name}:`, characterPortrait.substring(0, 50) + '...');
 
@@ -551,6 +555,14 @@ export function renderThoughts({ preserveScroll = false, useCommittedFallback = 
             reader.onload = function (e) {
                 const imageUrl = e.target.result;
 
+                // NPC Profiles: image file on the server, bound to the profile and the name
+                if (isNpcProfilesActive()) {
+                    uploadNpcAvatar(characterName, imageUrl).then(ref => {
+                        $thoughtsContainer.find(`.rpg-avatar-upload[data-character="${characterName}"] img`).attr('src', ref);
+                    });
+                    return;
+                }
+
                 // Store in npcAvatars
                 if (!extensionSettings.npcAvatars) {
                     extensionSettings.npcAvatars = {};
@@ -624,6 +636,12 @@ export function renderThoughts({ preserveScroll = false, useCommittedFallback = 
  * @param {string} characterName - Name of the character to remove
  */
 export function removeCharacter(characterName) {
+    // NPC Profiles: the NPC leaves the scene, its profile stays (no-op while inactive or without profiles)
+    if (handleNpcPanelRemove(characterName).handled) {
+        renderThoughts();
+        return;
+    }
+
     if (!lastGeneratedData.characterThoughts) {
         return;
     }
@@ -738,6 +756,12 @@ export function removeCharacter(characterName) {
  * Creates a character with empty fields based on the tracker template.
  */
 export function addNewCharacter() {
+    // NPC Profiles: a new profile in the scene (no-op while inactive or without profiles)
+    if (handleNpcPanelAdd().handled) {
+        renderThoughts();
+        return;
+    }
+
     const presentCharsConfig = extensionSettings.trackerConfig?.presentCharacters;
     const enabledFields = presentCharsConfig?.customFields?.filter(f => f && f.enabled && f.name) || [];
     const characterStats = presentCharsConfig?.characterStats;
@@ -872,6 +896,13 @@ export function addNewCharacter() {
  * @param {string} value - New value for the field
  */
 export function updateCharacterField(characterName, field, value) {
+    // NPC Profiles: profile fields are stored as user actions and the display is rebuilt from the profiles; thoughts
+    // and characters without a profile keep the baseline edit (no-op while inactive or without profiles)
+    if (handleNpcPanelEdit(characterName, field, value).handled) {
+        renderThoughts({ preserveScroll: true });
+        return;
+    }
+
     // Initialize if it doesn't exist
     if (!lastGeneratedData.characterThoughts) {
         lastGeneratedData.characterThoughts = 'Present Characters\n---\n';

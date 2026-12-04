@@ -16,6 +16,7 @@ import {
 import { applyLocks } from './lockManager.js';
 import { isPresentCharactersEnabled } from '../../utils/presentCharacters.js';
 import { getTrackerPromptParts, getContextSummaryBlock } from '../progressiveSkills/integration/index.js';
+import { getNpcProfileRules, getNpcLocationRules, getNpcPreviousCharacters, getNpcContextBlock } from '../npcProfiles/integration/index.js';
 
 // Type imports
 /** @typedef {import('../../types/inventory.js').InventoryV2} InventoryV2 */
@@ -405,6 +406,12 @@ export function generateTrackerInstructions(includeHtmlPrompt = true, includeCon
             }
 
             instructions += '\n}\n```\n\nDo NOT output multiple separate JSON objects. Everything must be in ONE unified object with the keys shown above.';
+
+            // NPC Profiles: rules for ids, changed-only fields and "left", known locations ('' while inactive)
+            if (isPresentCharactersEnabled()) {
+                instructions += getNpcProfileRules();
+                instructions += getNpcLocationRules();
+            }
         }
 
         if (progressiveSkills) {
@@ -1078,8 +1085,12 @@ export function generateContextualSummary() {
         }
     }
 
-    // Add Present Characters tracker data if enabled
-    if (isPresentCharactersEnabled() && committedTrackerData.characterThoughts) {
+    // NPC Profiles (active only): present NPCs + mentioned absent NPCs from the profiles, incl. stats and memories
+    const npcContextBlock = getNpcContextBlock();
+    if (npcContextBlock !== null) {
+        if (npcContextBlock) summary += npcContextBlock + '\n';
+    } else if (isPresentCharactersEnabled() && committedTrackerData.characterThoughts) {
+        // Add Present Characters tracker data if enabled
         try {
             const formatted = formatTrackerDataForContext(committedTrackerData.characterThoughts, 'characters', userName);
             if (formatted) {
@@ -1137,8 +1148,11 @@ export function generateRPGPromptText() {
     promptText += `Here are the previous trackers in the roleplay that you should consider when responding:\n`;
     promptText += `<previous>\n`;
 
+    // NPC Profiles (active only): present NPCs from the derived profiles (survive a failed tracker turn)
+    const npcPreviousCharacters = getNpcPreviousCharacters();
+
     // Build unified JSON structure for previous trackers (v3.1 format)
-    const hasAnyPreviousData = committedTrackerData.userStats || committedTrackerData.infoBox || committedTrackerData.characterThoughts;
+    const hasAnyPreviousData = committedTrackerData.userStats || committedTrackerData.infoBox || committedTrackerData.characterThoughts || npcPreviousCharacters;
 
     if (hasAnyPreviousData) {
         const unifiedPrevious = {};
@@ -1171,7 +1185,9 @@ export function generateRPGPromptText() {
 
         // Include Present Characters data if it exists, regardless of current showCharacterThoughts setting
         // This ensures existing character data is preserved in context even if the setting is toggled off
-        if (committedTrackerData.characterThoughts) {
+        if (npcPreviousCharacters) {
+            unifiedPrevious.characters = JSON.parse(applyLocks(JSON.stringify(npcPreviousCharacters), 'characters'));
+        } else if (committedTrackerData.characterThoughts) {
             try {
                 let parsed;
                 // Check if it's already a JavaScript object/array (not a JSON string)

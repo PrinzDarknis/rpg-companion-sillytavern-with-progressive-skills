@@ -30,6 +30,7 @@ import { parseAndStoreSpotifyUrl } from '../features/musicPlayer.js';
 import { renderUserStats } from '../rendering/userStats.js';
 import { renderInfoBox } from '../rendering/infoBox.js';
 import { removeLocks } from './lockManager.js';
+import { adoptNpcAvatars, collectNpcMemoryJobs, processNpcTrackerResponse, runNpcMemoryJobs } from '../npcProfiles/integration/index.js';
 import { renderThoughts } from '../rendering/thoughts.js';
 import { renderInventory } from '../rendering/inventory.js';
 import { renderQuests } from '../rendering/quests.js';
@@ -301,6 +302,16 @@ export async function updateRPGData(renderUserStats, renderInfoBox, renderThough
                 parsedData.characterThoughts = removeLocks(parsedData.characterThoughts);
             }
 
+            // NPC Profiles: map the characters onto the persistent profiles (stored on the message swipe, incl. the
+            // Info Box location for the location register) and use the rebuilt array (ids, all tracked fields) as
+            // characterThoughts; null while the feature is inactive
+            if (parsedData.characterThoughts) {
+                const npcCharacters = processNpcTrackerResponse(chat, chat.length - 1, parsedData.characterThoughts, parsedData.infoBox);
+                if (npcCharacters !== null) {
+                    parsedData.characterThoughts = npcCharacters;
+                }
+            }
+
             // Parse and store Spotify URL if feature is enabled
             parseAndStoreSpotifyUrl(response);
             // console.log('[RPG Companion] Parsed data:', parsedData);
@@ -395,6 +406,20 @@ export async function updateRPGData(renderUserStats, renderInfoBox, renderThough
                     // console.log('[RPG Companion] All avatars generated, re-rendering...');
                     renderThoughts();
                 }
+            }
+
+            // NPC Profiles: bind name-mapped avatars to profiles without avatar (survive renames); nothing while inactive
+            if (await adoptNpcAvatars() > 0) {
+                renderThoughts();
+            }
+
+            // NPC Profiles: memories of NPCs whose appearance segment ended (separate requests on the same API path,
+            // one at a time, within this workflow); nothing while the feature is inactive
+            const npcMemoryJobs = collectNpcMemoryJobs(chat, chat.length - 1);
+            if (npcMemoryJobs.length > 0) {
+                await runNpcMemoryJobs(npcMemoryJobs, messages => (isExternalMode
+                    ? generateWithExternalAPI(messages)
+                    : safeGenerateRaw({ prompt: messages, quietToLoud: false })));
             }
         }
 

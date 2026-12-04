@@ -17,6 +17,7 @@ import { extensionSettings, sessionAvatarPrompts, setSessionAvatarPrompt } from 
 import { saveSettings } from '../../core/persistence.js';
 import { generateAvatarPromptGenerationPrompt } from '../generation/promptBuilder.js';
 import { getCurrentPresetName, switchToPreset, generateWithExternalAPI } from '../generation/apiClient.js';
+import { bindNpcProfileAvatar, getNpcProfileAvatar } from '../npcProfiles/integration/index.js';
 
 // Generation state - tracks characters currently being generated
 const pendingGenerations = new Set();
@@ -72,6 +73,11 @@ function namesMatch(cardName, aiName) {
  * @returns {boolean} True if character has an avatar
  */
 export function hasExistingAvatar(characterName) {
+    // NPC Profiles: avatar bound to the profile (e.g. kept over a rename); null while the feature is inactive
+    if (getNpcProfileAvatar(characterName)) {
+        return true;
+    }
+
     // Check for custom NPC avatar first
     if (extensionSettings.npcAvatars && extensionSettings.npcAvatars[characterName]) {
         const avatar = extensionSettings.npcAvatars[characterName];
@@ -337,6 +343,8 @@ async function generateSingleAvatar(characterName, prompt = null) {
             }
             extensionSettings.npcAvatars[characterName] = imageUrl;
             saveSettings();
+            // NPC Profiles: also bind it to the profile (no-op while the feature is inactive)
+            bindNpcProfileAvatar(characterName, imageUrl);
 
             // console.log(`[RPG Avatar] Successfully generated avatar for: ${characterName}`);
             return imageUrl;

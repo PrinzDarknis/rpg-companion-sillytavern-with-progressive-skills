@@ -36,6 +36,7 @@ import { renderInfoBox } from '../rendering/infoBox.js';
 import { renderThoughts } from '../rendering/thoughts.js';
 import { updateFabWidgets } from './mobile.js';
 import { safeToSnake } from '../../utils/transformations.js';
+import { bindNpcProfilesToggle, renderNpcProfilesToggle } from './npcProfilesToggle.js';
 
 let $editorModal = null;
 let activeTab = 'userStats';
@@ -1169,6 +1170,9 @@ function renderPresentCharactersTab() {
     const config = extensionSettings.trackerConfig.presentCharacters;
     let html = '<div class="rpg-editor-section">';
 
+    // NPC Profiles master switch
+    html += renderNpcProfilesToggle(config);
+
     // Relationship Fields Section
     html += `<h4><i class="fa-solid fa-heart"></i> ${i18n.getTranslation('template.trackerEditorModal.presentCharactersTab.relationshipStatusTitle')}</h4>`;
 
@@ -1280,6 +1284,8 @@ function renderPresentCharactersTab() {
  * Set up event listeners for Present Characters tab
  */
 function setupPresentCharactersListeners() {
+    bindNpcProfilesToggle();
+
     // Relationships enabled toggle
     $('#rpg-relationships-enabled').off('change').on('change', function () {
         if (!extensionSettings.trackerConfig.presentCharacters.relationships) {

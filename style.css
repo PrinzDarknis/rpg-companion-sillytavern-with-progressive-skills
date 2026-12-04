@@ -12413,3 +12413,278 @@ body.documentstyle .rpg-inline-thoughts {
     opacity: 0.7;
     font-style: italic;
 }
+
+/* ============================================
+   NPC Profiles — own "NPCs" tab
+   ============================================ */
+.rpg-npcs-tab-header {
+    display: flex;
+    justify-content: flex-end;
+    flex: 0 0 auto;
+    padding-top: 0.25rem;
+}
+
+.rpg-npcs-all-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    margin: 0;
+    white-space: nowrap;
+}
+
+.rpg-npcs-all-btn:disabled,
+.rpg-npcs-all-btn.rpg-disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* The section uses the full height of its own tab */
+.rpg-npcs-tab-content.active > #rpg-thoughts {
+    flex: 1 1 auto;
+    min-height: 0;
+    max-height: none;
+}
+
+/* Own tab only: cards show their whole text instead of scrolling (the section itself scrolls) */
+.rpg-npcs-tab-content .rpg-character-card {
+    max-height: none;
+    overflow: visible;
+}
+
+.rpg-npcs-tab-content .rpg-character-info {
+    flex: 0 0 auto;
+    min-height: auto;
+    overflow: visible;
+}
+
+/* ============================================
+   NPC Profiles — NPC window ("All NPCs")
+   ============================================ */
+.rpg-npc-window {
+    --modal-max-width: min(94vw, 760px);
+    --modal-max-height: 88vh;
+}
+
+.rpg-npc-window-content {
+    height: var(--modal-max-height);
+}
+
+.rpg-npc-window-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    font-size: var(--modal-font-base);
+}
+
+.rpg-npc-window-toolbar,
+.rpg-npc-window-inline,
+.rpg-npc-window-avatar-actions,
+.rpg-npc-window-memory-actions,
+.rpg-npc-window-row-inputs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.rpg-npc-window-toolbar {
+    justify-content: space-between;
+}
+
+.rpg-npc-window-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35em;
+    margin: 0;
+    white-space: nowrap;
+    font-size: var(--modal-font-small);
+}
+
+.rpg-npc-window-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.rpg-npc-window-notice {
+    margin: 0;
+    padding: 0.4rem 0.6rem;
+    border: 1px dashed var(--rpg-border);
+    border-radius: 0.3rem;
+    opacity: 0.85;
+}
+
+.rpg-npc-window-empty,
+.rpg-npc-window-hint,
+.rpg-npc-window-former,
+.rpg-npc-window-id,
+.rpg-npc-window-count,
+.rpg-npc-window-row-meta,
+.rpg-npc-window-memory-meta,
+.rpg-npc-window-status {
+    opacity: 0.75;
+    font-size: var(--modal-font-small);
+    margin: 0;
+}
+
+.rpg-npc-window-present {
+    color: var(--rpg-highlight);
+    font-weight: 600;
+}
+
+.rpg-npc-window-list,
+.rpg-npc-window-locations,
+.rpg-npc-window-memories {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.rpg-npc-window-row {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    width: 100%;
+    padding: 0.35rem 0.5rem;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--rpg-border);
+    border-radius: 0.35rem;
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.rpg-npc-window-row:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.rpg-npc-window-avatar {
+    width: 40px;
+    height: 40px;
+    flex: 0 0 40px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.rpg-npc-window-row-main {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.rpg-npc-window-row-name,
+.rpg-npc-window-title {
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.rpg-npc-window-head {
+    display: flex;
+    gap: 0.8rem;
+    align-items: flex-start;
+}
+
+.rpg-npc-window-portrait {
+    width: 96px;
+    height: 96px;
+    flex: 0 0 96px;
+    border-radius: 0.4rem;
+    object-fit: cover;
+    border: 1px solid var(--rpg-border);
+}
+
+.rpg-npc-window-head-main {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    min-width: 0;
+}
+
+.rpg-npc-window-section {
+    border-top: 1px solid var(--rpg-border);
+    padding-top: 0.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.rpg-npc-window-section h4 {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4rem;
+    margin: 0.2rem 0 0;
+    color: var(--rpg-highlight);
+    font-size: var(--modal-font-base);
+}
+
+.rpg-npc-window-field,
+.rpg-npc-window-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+}
+
+.rpg-npc-window-name {
+    flex: 1 1 14rem;
+}
+
+.rpg-npc-window-emoji {
+    flex: 0 0 6rem;
+}
+
+.rpg-npc-window-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr));
+    gap: 0.4rem;
+}
+
+.rpg-npc-window-body input[type="text"],
+.rpg-npc-window-body input[type="number"],
+.rpg-npc-window-body textarea,
+.rpg-npc-window-body select {
+    width: 100%;
+    box-sizing: border-box;
+    background: rgba(0, 0, 0, 0.25);
+    color: inherit;
+    border: 1px solid var(--rpg-border);
+    border-radius: 0.25rem;
+    padding: 0.25rem 0.4rem;
+    font: inherit;
+}
+
+.rpg-npc-window-body textarea {
+    resize: vertical;
+    min-height: 2.6em;
+}
+
+.rpg-npc-window-inline input[type="text"],
+.rpg-npc-window-inline select {
+    flex: 1 1 10rem;
+    width: auto;
+}
+
+.rpg-npc-window-form-actions {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.rpg-npc-window-memory,
+.rpg-npc-window-location {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 0.4rem;
+    border: 1px solid var(--rpg-border);
+    border-radius: 0.35rem;
+}
+
+.rpg-npc-window-memory-actions {
+    justify-content: flex-end;
+}
+
+.rpg-npc-window-danger {
+    align-items: flex-end;
+}

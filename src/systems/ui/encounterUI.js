@@ -26,6 +26,7 @@ import {
     buildCombatSummaryPrompt,
     parseEncounterJSON
 } from '../generation/encounterPrompts.js';
+import { getNpcProfileAvatar } from '../npcProfiles/integration/index.js';
 
 /**
  * EncounterModal class
@@ -501,6 +502,12 @@ export class EncounterModal {
      * @returns {string} Avatar URL or null
      */
     getCharacterAvatar(name) {
+        // NPC Profiles: the avatar bound to the profile (survives renames); null while the feature is inactive
+        const profileAvatar = getNpcProfileAvatar(name);
+        if (profileAvatar) {
+            return profileAvatar;
+        }
+
         // Priority 1: Check custom uploaded avatars first (from Present Characters panel)
         if (extensionSettings.npcAvatars && extensionSettings.npcAvatars[name]) {
             return extensionSettings.npcAvatars[name];

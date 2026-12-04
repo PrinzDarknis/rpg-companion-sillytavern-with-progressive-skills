@@ -4,6 +4,7 @@
  */
 
 import { createDefaultConfig as createProgressiveSkillsConfig } from '../systems/progressiveSkills/model/index.js';
+import { createDefaultProfilesConfig } from '../systems/npcProfiles/model/index.js';
 
 // Type imports
 /** @typedef {import('../types/inventory.js').InventoryV2} InventoryV2 */
@@ -20,6 +21,7 @@ export let extensionSettings = {
     showUserStats: true,
     showInfoBox: true,
     showCharacterThoughts: true,
+    showNpcsInOwnTab: false, // NPC Profiles: show the Present Characters section in an own "NPCs" tab
     showAlternatePresentCharactersPanel: false,
     enableThoughtBasedExpressions: false,
     hideDefaultExpressionDisplay: false,
@@ -235,7 +237,9 @@ export let extensionSettings = {
                     { id: 'health', name: 'Health', enabled: true },
                     { id: 'arousal', name: 'Arousal', enabled: true }
                 ]
-            }
+            },
+            // NPC Profiles (persistent per-chat profiles, memories, location register); disabled by default
+            profiles: createDefaultProfilesConfig()
         }
     },
     quests: {

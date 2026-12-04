@@ -8,6 +8,7 @@ import { extensionSettings, lastGeneratedData, committedTrackerData } from '../.
 import { hexToRgba } from './theme.js';
 import { getActiveConfig } from '../progressiveSkills/integration/index.js';
 import { placeProgressiveSkillsSection, skillsTabButtonHtml } from './progressiveSkillsTab.js';
+import { placeNpcSection, npcsTabButtonHtml, createNpcsTabContent } from './npcsTab.js';
 
 /**
  * Helper to parse time string and calculate clock hand angles
@@ -316,6 +317,8 @@ export function setupDesktopTabs() {
 
     // Progressive Skills tab (hidden; shown by placeProgressiveSkillsSection when the preset option is on)
     tabButtons.push(skillsTabButtonHtml('rpg-tab-btn', i18n.getTranslation('progressiveSkills.tabName') || 'Skills'));
+    // NPCs tab (hidden; shown by placeNpcSection when the display setting showNpcsInOwnTab is on)
+    tabButtons.push(npcsTabButtonHtml('rpg-tab-btn'));
 
     // Inventory tab (only if enabled in settings)
     if (hasInventory) {
@@ -342,6 +345,7 @@ export function setupDesktopTabs() {
     // Create tab content containers
     const $statusTab = $('<div class="rpg-tab-content active" data-tab-content="status"></div>');
     const $skillsTab = $('<div class="rpg-tab-content" data-tab-content="skills"></div>');
+    const $npcsTab = createNpcsTabContent('rpg-tab-content');
     const $inventoryTab = $('<div class="rpg-tab-content" data-tab-content="inventory"></div>');
     const $questsTab = $('<div class="rpg-tab-content" data-tab-content="quests"></div>');
 
@@ -386,6 +390,7 @@ export function setupDesktopTabs() {
     $tabsContainer.append($tabNav);
     $tabsContainer.append($statusTab);
     $tabsContainer.append($skillsTab);
+    $tabsContainer.append($npcsTab);
 
     // Always append inventory and quests tabs to preserve the elements
     // But they'll only show if enabled (via tab button visibility)
@@ -410,7 +415,7 @@ export function setupDesktopTabs() {
     });
 
     placeProgressiveSkillsSection(getActiveConfig());
-
+    placeNpcSection();
 
 }
 
