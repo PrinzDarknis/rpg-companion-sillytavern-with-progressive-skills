@@ -17,12 +17,12 @@ import {
     stripBrackets,
     extractFieldValue,
     toSnakeCase,
-    getPresentCharactersTrackerData,
-    resolvePresentCharacterPortrait
+    getPresentCharactersTrackerData
 } from '../../utils/presentCharacters.js';
 import { isItemLocked, setItemLock } from '../generation/lockManager.js';
 import { renderAlternatePresentCharacters } from '../ui/alternatePresentCharacters.js';
 import { queueThoughtBasedExpressionsUpdate } from '../integration/thoughtBasedExpressions.js';
+import { isNpcProfilesActive, resolveNpcPortrait, uploadNpcAvatar } from '../npcProfiles/integration/index.js';
 
 /**
  * Helper to generate lock icon HTML if setting is enabled
@@ -357,7 +357,7 @@ export function renderThoughts({ preserveScroll = false, useCommittedFallback = 
                 debugLog(`[RPG Thoughts] Building HTML for character ${characterIndex}/${presentCharacters.length}:`, char.name);
 
                 debugLog(`[RPG Thoughts] Looking up avatar for: ${char.name}`);
-                const characterPortrait = resolvePresentCharacterPortrait(char.name);
+                const characterPortrait = resolveNpcPortrait(char.name);
 
                 debugLog(`[RPG Thoughts] Final avatar for ${char.name}:`, characterPortrait.substring(0, 50) + '...');
 
@@ -550,6 +550,14 @@ export function renderThoughts({ preserveScroll = false, useCommittedFallback = 
             const reader = new FileReader();
             reader.onload = function (e) {
                 const imageUrl = e.target.result;
+
+                // NPC Profiles: image file on the server, bound to the profile and the name
+                if (isNpcProfilesActive()) {
+                    uploadNpcAvatar(characterName, imageUrl).then(ref => {
+                        $thoughtsContainer.find(`.rpg-avatar-upload[data-character="${characterName}"] img`).attr('src', ref);
+                    });
+                    return;
+                }
 
                 // Store in npcAvatars
                 if (!extensionSettings.npcAvatars) {

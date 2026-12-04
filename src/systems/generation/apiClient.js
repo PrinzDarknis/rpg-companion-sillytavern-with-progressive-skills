@@ -30,7 +30,7 @@ import { parseAndStoreSpotifyUrl } from '../features/musicPlayer.js';
 import { renderUserStats } from '../rendering/userStats.js';
 import { renderInfoBox } from '../rendering/infoBox.js';
 import { removeLocks } from './lockManager.js';
-import { collectNpcMemoryJobs, processNpcTrackerResponse, runNpcMemoryJobs } from '../npcProfiles/integration/index.js';
+import { adoptNpcAvatars, collectNpcMemoryJobs, processNpcTrackerResponse, runNpcMemoryJobs } from '../npcProfiles/integration/index.js';
 import { renderThoughts } from '../rendering/thoughts.js';
 import { renderInventory } from '../rendering/inventory.js';
 import { renderQuests } from '../rendering/quests.js';
@@ -391,6 +391,11 @@ export async function updateRPGData(renderUserStats, renderInfoBox, renderThough
                     // console.log('[RPG Companion] All avatars generated, re-rendering...');
                     renderThoughts();
                 }
+            }
+
+            // NPC Profiles: bind name-mapped avatars to profiles without avatar (survive renames); nothing while inactive
+            if (await adoptNpcAvatars() > 0) {
+                renderThoughts();
             }
 
             // NPC Profiles: memories of NPCs whose appearance segment ended (separate requests on the same API path,
